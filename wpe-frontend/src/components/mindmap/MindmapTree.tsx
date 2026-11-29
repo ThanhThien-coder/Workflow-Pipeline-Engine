@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { RotateCcw, X } from 'lucide-react'
 import { useWorkflowStore } from '../../store/useWorkflowStore'
 import type { GraphNodeMap, BranchGraphNode } from '../../types/workflow.types'
@@ -603,7 +604,9 @@ export function MindmapTree({
         </div>
       )}
 
-      {connect.line && (
+      {/* Portal ra body: khung chuyển tab có will-change: transform làm `fixed` bám theo khung đó
+          thay vì màn hình, đường kéo sẽ lệch so với con trỏ. */}
+      {connect.line && createPortal(
         <svg className="pointer-events-none fixed inset-0 z-40 h-screen w-screen">
           <line
             x1={connect.line.x1}
@@ -614,16 +617,18 @@ export function MindmapTree({
             strokeWidth="2.5"
             strokeDasharray="6 5"
           />
-        </svg>
+        </svg>,
+        document.body,
       )}
 
-      {connect.error && (
+      {connect.error && createPortal(
         <div
           className="pointer-events-none fixed z-50 rounded-lg bg-slate-900 px-3 py-2 text-xs text-white shadow-lg"
           style={{ left: connect.error.x, top: connect.error.y }}
         >
           {connect.error.message}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )
