@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { Plus, LayoutGrid, AlertTriangle } from 'lucide-react'
 import { selectCanEditGraph, selectGraphReadOnlyMessage, useWorkflowStore } from '../../store/useWorkflowStore'
 import type { MacroPhase } from '../../types/workflow.types'
@@ -356,8 +357,9 @@ export function MacroWorkflow({ projectId = '1', className = '' }: { projectId?:
           ))}
         </div>
 
-        {/* Temporary Drag Line when connecting phases */}
-        {phaseConnect.line && (
+        {/* Temporary Drag Line when connecting phases. Portal ra body: khung chuyển tab có will-change: transform
+            làm `fixed` bám theo khung đó thay vì màn hình, đường kéo sẽ lệch so với con trỏ. */}
+        {phaseConnect.line && createPortal(
           <svg className="pointer-events-none fixed inset-0 z-50 h-screen w-screen">
             <line
               x1={phaseConnect.line.x1}
@@ -368,17 +370,19 @@ export function MacroWorkflow({ projectId = '1', className = '' }: { projectId?:
               strokeWidth="2.5"
               strokeDasharray="6 5"
             />
-          </svg>
+          </svg>,
+          document.body,
         )}
 
         {/* Error tooltip when connection is invalid / cyclic */}
-        {phaseConnect.error && (
+        {phaseConnect.error && createPortal(
           <div
             className="fixed z-50 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xl animate-fade-in pointer-events-none -translate-x-1/2 -translate-y-full"
             style={{ left: phaseConnect.error.x, top: phaseConnect.error.y - 12 }}
           >
             {phaseConnect.error.message}
-          </div>
+          </div>,
+          document.body,
         )}
 
         {/* Trạng thái tải: khung chờ / lỗi + Retry / dự án chưa có phase */}
