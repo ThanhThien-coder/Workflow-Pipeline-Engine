@@ -89,6 +89,7 @@ Toàn bộ tài liệu đặc tả chuẩn (SSOT) và hướng dẫn chi tiết 
 - 🗄️ **[Cơ Sở Dữ Liệu 3NF & ERD (database-schema.md)](docs/specs/database-schema.md)**: Đặc tả các bảng và ràng buộc toàn vẹn.
 - ⚙️ **[Đặc Tả Động Cơ Quy Trình (workflow-engine.md)](docs/specs/workflow-engine.md)**: Máy trạng thái FSM & Thuật toán Kahn DAG.
 - 🤖 **[Đặc Tả Trợ Lý AI (ai-diagnostics.md)](docs/specs/ai-diagnostics.md)**: Cấu trúc JSON & cơ chế worker Gemini.
+- 🧭 **[Hạn Chế & Hướng Phát Triển (HAN_CHE_VA_HUONG_PHAT_TRIEN.md)](docs/HAN_CHE_VA_HUONG_PHAT_TRIEN.md)**: Các quyết định thiết kế có chủ đích, hạn chế đã biết của backend và thứ tự ưu tiên phát triển tiếp.
 
 ---
 
