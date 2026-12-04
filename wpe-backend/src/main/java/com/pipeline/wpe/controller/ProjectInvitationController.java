@@ -1,6 +1,7 @@
 package com.pipeline.wpe.controller;
 
 import com.pipeline.wpe.dto.request.project.CreateInvitationRequest;
+import com.pipeline.wpe.dto.response.project.InvitationActionResponse;
 import com.pipeline.wpe.dto.response.project.InvitationDetailResponse;
 import com.pipeline.wpe.dto.response.project.InvitationResponse;
 import com.pipeline.wpe.security.CurrentUserProvider;
@@ -14,7 +15,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -68,16 +68,12 @@ public class ProjectInvitationController {
 
     @Operation(summary = "Thu hồi lời mời tham gia dự án (POST)")
     @PostMapping({"/api/v1/invitations/{id}/revoke", "/api/invitations/{id}/revoke"})
-    public ResponseEntity<Map<String, Object>> revokeInvitationPost(
+    public ResponseEntity<InvitationActionResponse> revokeInvitationPost(
             @PathVariable Long id
     ) {
         Long currentUserId = currentUserProvider.requireCurrentUserId();
         projectInvitationService.revokeInvitation(id, currentUserId);
-        return ResponseEntity.ok(Map.of(
-                "success", true,
-                "message", "The invitation has been revoked.",
-                "invitationId", id
-        ));
+        return ResponseEntity.ok(new InvitationActionResponse(true, "The invitation has been revoked.", id));
     }
 
     @Operation(summary = "Lấy chi tiết lời mời cho Popup Modal xác nhận ở Frontend")
@@ -92,29 +88,21 @@ public class ProjectInvitationController {
 
     @Operation(summary = "Người được mời bấm Chấp nhận gia nhập dự án")
     @PostMapping({"/api/v1/invitations/{id}/accept", "/api/invitations/{id}/accept"})
-    public ResponseEntity<Map<String, Object>> acceptInvitation(
+    public ResponseEntity<InvitationActionResponse> acceptInvitation(
             @PathVariable Long id
     ) {
         Long currentUserId = currentUserProvider.requireCurrentUserId();
         projectInvitationService.acceptInvitation(id, currentUserId);
-        return ResponseEntity.ok(Map.of(
-                "success", true,
-                "message", "You have joined the project.",
-                "invitationId", id
-        ));
+        return ResponseEntity.ok(new InvitationActionResponse(true, "You have joined the project.", id));
     }
 
     @Operation(summary = "Người được mời bấm Từ chối lời mời")
     @PostMapping({"/api/v1/invitations/{id}/reject", "/api/invitations/{id}/reject"})
-    public ResponseEntity<Map<String, Object>> rejectInvitation(
+    public ResponseEntity<InvitationActionResponse> rejectInvitation(
             @PathVariable Long id
     ) {
         Long currentUserId = currentUserProvider.requireCurrentUserId();
         projectInvitationService.rejectInvitation(id, currentUserId);
-        return ResponseEntity.ok(Map.of(
-                "success", true,
-                "message", "The invitation has been declined.",
-                "invitationId", id
-        ));
+        return ResponseEntity.ok(new InvitationActionResponse(true, "The invitation has been declined.", id));
     }
 }
