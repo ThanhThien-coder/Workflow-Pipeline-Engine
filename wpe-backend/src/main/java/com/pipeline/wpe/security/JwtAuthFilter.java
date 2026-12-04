@@ -39,7 +39,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     static final String ACCESS_TOKEN_PARAM = "access_token";
     /** EventSource không gửi được header, nên CHỈ endpoint SSE này được nhận JWT qua query. */
-    static final Set<String> QUERY_TOKEN_PATHS = Set.of("/api/v1/realtime/subscribe", "/api/realtime/subscribe");
+    static final Set<String> QUERY_TOKEN_PATHS = Set.of("/api/v1/realtime/subscribe");
 
     private final JwtService jwtService;
     private final UserRepository userRepository;

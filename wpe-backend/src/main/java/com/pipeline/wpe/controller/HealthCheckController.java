@@ -20,7 +20,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping({"/api/v1/health", "/api/health"})
+@RequestMapping("/api/v1/health")
 @RequiredArgsConstructor
 @Tag(name = "10. System Health", description = "Kiểm tra tình trạng hoạt động của hệ thống và Database")
 public class HealthCheckController {

@@ -81,7 +81,7 @@
 | `TODO` | `REVIEW` | ❌ | ❌ | Chặn: Phải bắt đầu làm việc trước khi nộp bài. |
 | `TODO` / `IN_PROGRESS` | `DONE` | ❌ | ❌ | Chặn: Bắt buộc phải qua bước `REVIEW` trước khi hoàn thành. |
 | `DONE` | Bất kỳ | ❌ | ❌ | Chặn qua `PATCH /status`: không cho kéo ngược. Cách duy nhất để rời `DONE` là thao tác **Reopen** bên dưới. |
-| `DONE` | `IN_PROGRESS` (Reopen) | ❌ | ✅ *(Owner hoặc Manager)* | `POST /api/nodes/{id}/reopen` (S04): bắt buộc `reason`; xóa `completed_at`, ghi `reopened_at`; task con `TODO` không còn đủ điều kiện hội tụ quay về `LOCKED` (con đã bắt đầu giữ nguyên); artifact cũ giữ nguyên. |
+| `DONE` | `IN_PROGRESS` (Reopen) | ❌ | ✅ *(Owner hoặc Manager)* | `POST /api/v1/nodes/{id}/reopen` (S04): bắt buộc `reason`; xóa `completed_at`, ghi `reopened_at`; task con `TODO` không còn đủ điều kiện hội tụ quay về `LOCKED` (con đã bắt đầu giữ nguyên); artifact cũ giữ nguyên. |
 
 **Trạng thái dự án và quyền làm task (19/11/2026, Thiện chốt):**
 - Owner và Manager làm task (bảng trên) ở **mọi** trạng thái dự án, trừ `ARCHIVED` (mọi người chỉ xem, 409 `PROJECT_ARCHIVED`).

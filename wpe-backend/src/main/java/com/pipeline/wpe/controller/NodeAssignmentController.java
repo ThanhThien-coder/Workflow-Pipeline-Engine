@@ -23,7 +23,7 @@ public class NodeAssignmentController {
     private final CurrentUserProvider currentUserProvider;
 
     @Operation(summary = "Đổi người phụ trách hoặc hạn chót của công việc")
-    @PatchMapping({"/api/v1/nodes/{id}/assignment", "/api/nodes/{id}/assignment"})
+    @PatchMapping("/api/v1/nodes/{id}/assignment")
     public ResponseEntity<GraphNodeResponse> updateAssignment(
             @PathVariable Long id,
             @Valid @RequestBody UpdateNodeAssignmentRequest request

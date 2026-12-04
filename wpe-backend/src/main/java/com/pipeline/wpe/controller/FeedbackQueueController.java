@@ -18,7 +18,7 @@ public class FeedbackQueueController {
 
     private final FeedbackQueueService feedbackQueueService;
 
-    @GetMapping({"/api/v1/projects/{id}/feedbacks", "/api/projects/{id}/feedbacks"})
+    @GetMapping("/api/v1/projects/{id}/feedbacks")
     @Operation(summary = "8.2 Nhóm xem danh sách feedback trên Overview",
                description = "Hiển thị các góp ý từ Giáo viên/Khách ngoài trên thẻ Feedback Queue của màn hình Tổng quan.")
     public ResponseEntity<List<ProjectFeedbackResponse>> getProjectFeedbacks(@PathVariable("id") Long id) {
@@ -26,7 +26,7 @@ public class FeedbackQueueController {
         return ResponseEntity.ok(response);
     }
 
-    @PatchMapping({"/api/v1/projects/{id}/feedbacks/{feedbackId}/resolve", "/api/projects/{id}/feedbacks/{feedbackId}/resolve"})
+    @PatchMapping("/api/v1/projects/{id}/feedbacks/{feedbackId}/resolve")
     @Operation(summary = "8.3 Nhóm đánh dấu giải quyết OPEN -> RESOLVED (1 chiều)",
                description = "Thành viên dự án tiếp thu ý kiến và bấm 'Đánh dấu Đã xử lý' để đóng góp ý. Không có ô phản hồi ngược lại.")
     public ResponseEntity<ResolveFeedbackResponse> resolveFeedback(

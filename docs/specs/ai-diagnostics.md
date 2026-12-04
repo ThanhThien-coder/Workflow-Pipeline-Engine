@@ -241,7 +241,7 @@ Backend gom đúng 3 nhóm bằng chứng định lượng:
 
 #### a. Kịch bản vận hành tại giao diện (Ambient UX):
 * Khi Chủ dự án mở Modal **Phân công Tác vụ (Assign Member)** cho Node $X$ và chọn nhân sự **Nam**.
-* Frontend tự động kích hoạt API ngầm: `POST /api/nodes/{id}/simulate-assign?userId={namId}`.
+* Frontend tự động kích hoạt API ngầm: `POST /api/v1/nodes/{id}/simulate-assign?userId={namId}`.
 * **Bản chất kỹ thuật**: Bước mô phỏng tải khi chọn thành viên trong Dropdown chạy **100% bằng thuật toán đồ thị CPM Forward Pass trên Java thuần (`< 5ms`, tốn `0 Token`)**, hoàn toàn không gọi qua mạng tới Gemini API nhằm đảm bảo phản hồi tức thì và tính khả dụng tuyệt đối.
 
 #### b. Thuật toán Lan truyền Thời gian (CPM Forward Pass - Toán học Java):
@@ -402,7 +402,7 @@ Kết quả phân tích từ Phân hệ AI được lưu trữ trực tiếp và
 | `POST` | `/api/ai/architect/synthesize`| Pha 2: Sinh đồ thị DAG chi tiết & Kahn Sanitize | `AiSynthesizeGraphRequest` | `AiGraphResponse` |
 | `GET`  | `/api/ai/projects/{id}/trajectory` | Truy vấn báo cáo độ lệch quỹ đạo & pháp y | None | `TrajectoryAnalysisResponse` |
 | `POST` | `/api/ai/projects/{id}/trigger-audit` | Kích hoạt điều tra pháp y cưỡng bức | None | `TrajectoryAnalysisResponse` |
-| `POST` | `/api/nodes/{id}/simulate-assign` | Mô phỏng tải JIT trước khi phân công | `SimulateAssignRequest(userId)` | `SimulateAssignmentResponse` |
+| `POST` | `/api/v1/nodes/{id}/simulate-assign` | Mô phỏng tải JIT trước khi phân công | `SimulateAssignRequest(userId)` | `SimulateAssignmentResponse` |
 
 ---
 

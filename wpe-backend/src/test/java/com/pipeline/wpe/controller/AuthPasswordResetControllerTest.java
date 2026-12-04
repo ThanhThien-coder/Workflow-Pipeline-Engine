@@ -40,14 +40,14 @@ class AuthPasswordResetControllerTest {
         mockMvc.perform(get("/api/v1/auth/password-reset/status"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.enabled").value(true));
         when(passwordResetService.isEnabled()).thenReturn(false);
-        mockMvc.perform(get("/api/auth/password-reset/status"))
+        mockMvc.perform(get("/api/v1/auth/password-reset/status"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.enabled").value(false));
     }
 
     @Test
     @DisplayName("POST /forgot-password -> 200 thông điệp cố định")
     void forgot_ok() throws Exception {
-        mockMvc.perform(post("/api/auth/forgot-password").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/forgot-password").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"alex@example.com\"}"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.success").value(true))
@@ -87,7 +87,7 @@ class AuthPasswordResetControllerTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.valid").value(true));
 
         doThrow(new BadRequestException("INVALID_RESET_TOKEN", INVALID_MSG)).when(passwordResetService).verifyToken("bad");
-        mockMvc.perform(post("/api/auth/reset-password/verify").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/reset-password/verify").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"token\":\"bad\"}"))
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.error").value("INVALID_RESET_TOKEN"))
@@ -112,12 +112,12 @@ class AuthPasswordResetControllerTest {
     @DisplayName("POST /reset-password: INVALID_RESET_TOKEN và WEAK_PASSWORD -> 400")
     void reset_errors() throws Exception {
         doThrow(new BadRequestException("INVALID_RESET_TOKEN", INVALID_MSG)).when(passwordResetService).resetPassword("bad", "BrandNew123");
-        mockMvc.perform(post("/api/auth/reset-password").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/reset-password").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"token\":\"bad\",\"newPassword\":\"BrandNew123\"}"))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("INVALID_RESET_TOKEN"));
 
         doThrow(new BadRequestException("WEAK_PASSWORD", "weak")).when(passwordResetService).resetPassword("good", "short");
-        mockMvc.perform(post("/api/auth/reset-password").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/reset-password").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"token\":\"good\",\"newPassword\":\"short\"}"))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("WEAK_PASSWORD"));
     }

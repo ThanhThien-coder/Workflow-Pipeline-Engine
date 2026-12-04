@@ -27,7 +27,7 @@ import java.util.List;
  * {@code default-debug-user-id}. Production luôn tắt.
  */
 @RestController
-@RequestMapping({"/api/v1", "/api"})
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @Tag(name = "05. My Tasks Kanban & FSM", description = "Máy trạng thái FSM Kanban, Thực thi công việc cá nhân và Cổng nghiệm thu")
 public class NodeController {

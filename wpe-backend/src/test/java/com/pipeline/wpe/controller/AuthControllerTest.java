@@ -63,7 +63,7 @@ class AuthControllerTest {
         when(authService.register(any(RegisterRequest.class)))
             .thenThrow(new ConflictException("USERNAME_TAKEN", "This username is already taken."));
 
-        mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"alex.kim\",\"email\":\"x@wpe.io\",\"password\":\"Password123!\"}"))
             .andExpect(status().isConflict())
             .andExpect(jsonPath("$.error").value("USERNAME_TAKEN"));
@@ -109,7 +109,7 @@ class AuthControllerTest {
         when(authService.login(any(LoginRequest.class)))
             .thenThrow(new UnauthorizedException("BAD_CREDENTIALS", "Tên đăng nhập hoặc mật khẩu không đúng."));
 
-        mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"alex.kim\",\"password\":\"sai\"}"))
             .andExpect(status().isUnauthorized())
             .andExpect(jsonPath("$.error").value("BAD_CREDENTIALS"))
@@ -146,7 +146,7 @@ class AuthControllerTest {
         when(authService.refresh("rt_old"))
             .thenThrow(new UnauthorizedException("REFRESH_TOKEN_REUSED", "reused"));
 
-        mockMvc.perform(post("/api/auth/refresh").contentType(MediaType.APPLICATION_JSON)
+        mockMvc.perform(post("/api/v1/auth/refresh").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"refreshToken\":\"rt_old\"}"))
             .andExpect(status().isUnauthorized())
             .andExpect(jsonPath("$.error").value("REFRESH_TOKEN_REUSED"));

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
-@RequestMapping({"/api/v1", "/api"})
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @Tag(name = "User Profile", description = "Quản lý hồ sơ cá nhân, đổi mật khẩu, ảnh đại diện, quyền riêng tư và vô hiệu hóa / xóa tài khoản")
 public class UserProfileController {

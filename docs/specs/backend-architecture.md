@@ -22,7 +22,7 @@ Thay vì viết tất cả code vào một file dài nghìn dòng, chúng ta áp
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 FRONTEND REACT 18 (CLIENT)                             │
-│                  Gửi HTTP Request (POST /api/nodes/12/status, JSON Body)               │
+│                  Gửi HTTP Request (POST /api/v1/nodes/12/status, JSON Body)               │
 └─────────────────────────────────────────┬──────────────────────────────────────────────┘
                                           │ (1) Gửi Request JSON qua Internet
                                           ▼
@@ -236,14 +236,14 @@ Hãy xem chuyện gì xảy ra khi một Thành viên bấm nút **"Nộp bài n
 ```text
 [Frontend React: Bấm Nộp bài kèm link Figma]
     │
-    │  (1) Gửi POST /api/nodes/15/submit kèm JSON: { "artifact": { "url": "figma.com/..." }, "version": 1 }
+    │  (1) Gửi POST /api/v1/nodes/15/submit kèm JSON: { "artifact": { "url": "figma.com/..." }, "version": 1 }
     ▼
 [JwtAuthFilter]
     │  - Bóc JWT Token từ Header: Xác nhận đây là user ID = 2 (Sarah).
     │  - Token hợp lệ -> Cho phép đi tiếp vào Controller.
     ▼
 [NodeController]
-    │  - Bắt đúng URL POST /api/nodes/15/submit.
+    │  - Bắt đúng URL POST /api/v1/nodes/15/submit.
     │  - Gọi nodeService.submitTask(15L, request, currentUser).
     ▼
 [NodeService (Business Logic Core)]

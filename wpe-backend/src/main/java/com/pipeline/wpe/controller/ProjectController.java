@@ -22,7 +22,7 @@ import com.pipeline.wpe.dto.request.project.CloneTemplateRequest;
 import com.pipeline.wpe.service.TemplateCloneService;
 
 @RestController
-@RequestMapping({"/api/v1/projects", "/api/projects"})
+@RequestMapping("/api/v1/projects")
 @RequiredArgsConstructor
 @Tag(name = "Project Management", description = "Quản trị không gian làm việc và dự án quy trình DAG")
 public class ProjectController {
