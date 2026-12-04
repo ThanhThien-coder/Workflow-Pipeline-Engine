@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.project;
+package com.pipeline.wpe.dto.request.project;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;

@@ -1,5 +1,11 @@
-package com.pipeline.wpe.dto.project;
+package com.pipeline.wpe.dto;
 
+
+import com.pipeline.wpe.dto.request.project.CreateProjectRequest;
+import com.pipeline.wpe.dto.request.project.UpdateProjectStatusRequest;
+import com.pipeline.wpe.dto.response.project.ProjectDetailResponse;
+import com.pipeline.wpe.dto.response.project.ProjectSummaryResponse;
+import com.pipeline.wpe.dto.response.project.WorkPhaseSummaryResponse;
 import com.pipeline.wpe.common.enums.ProjectStatus;
 import com.pipeline.wpe.entity.ProjectEntity;
 import com.pipeline.wpe.entity.WorkPhaseEntity;

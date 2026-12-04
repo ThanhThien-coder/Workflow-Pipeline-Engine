@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.project;
+package com.pipeline.wpe.dto.response.project;
 
 import com.pipeline.wpe.entity.ProjectEntity;
 

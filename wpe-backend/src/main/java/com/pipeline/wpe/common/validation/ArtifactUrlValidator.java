@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.artifact;
+package com.pipeline.wpe.common.validation;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

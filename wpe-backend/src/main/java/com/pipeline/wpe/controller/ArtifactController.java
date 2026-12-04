@@ -1,8 +1,8 @@
 package com.pipeline.wpe.controller;
 
-import com.pipeline.wpe.dto.artifact.ArtifactResponse;
-import com.pipeline.wpe.dto.artifact.CreateArtifactRequest;
-import com.pipeline.wpe.dto.artifact.UpdateArtifactRequest;
+import com.pipeline.wpe.dto.response.artifact.ArtifactResponse;
+import com.pipeline.wpe.dto.request.artifact.CreateArtifactRequest;
+import com.pipeline.wpe.dto.request.artifact.UpdateArtifactRequest;
 import com.pipeline.wpe.security.CurrentUserProvider;
 import com.pipeline.wpe.service.ArtifactService;
 import io.swagger.v3.oas.annotations.Operation;

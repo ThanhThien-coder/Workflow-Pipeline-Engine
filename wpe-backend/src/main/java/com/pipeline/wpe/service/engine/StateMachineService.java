@@ -5,7 +5,7 @@ import com.pipeline.wpe.common.enums.JoinPolicy;
 import com.pipeline.wpe.common.enums.NodeStatus;
 import com.pipeline.wpe.common.enums.ProjectRole;
 import com.pipeline.wpe.common.enums.ProjectStatus;
-import com.pipeline.wpe.dto.artifact.ArtifactUrlValidator;
+import com.pipeline.wpe.common.validation.ArtifactUrlValidator;
 import com.pipeline.wpe.dto.event.NotificationEvent;
 import com.pipeline.wpe.dto.event.TaskCompletedEvent;
 import com.pipeline.wpe.dto.request.node.ReopenTaskRequest;

@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.artifact;
+package com.pipeline.wpe.dto.response.artifact;
 
 import com.pipeline.wpe.common.enums.ArtifactType;
 import com.pipeline.wpe.entity.ArtifactEntity;

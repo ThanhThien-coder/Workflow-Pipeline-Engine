@@ -1,12 +1,12 @@
 package com.pipeline.wpe.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.pipeline.wpe.dto.project.CloneTemplateRequest;
-import com.pipeline.wpe.dto.project.CreateProjectRequest;
-import com.pipeline.wpe.dto.project.ProjectDetailResponse;
-import com.pipeline.wpe.dto.project.ProjectSummaryResponse;
-import com.pipeline.wpe.dto.project.UpdateProjectRequest;
-import com.pipeline.wpe.dto.project.UpdateProjectStatusRequest;
+import com.pipeline.wpe.dto.request.project.CloneTemplateRequest;
+import com.pipeline.wpe.dto.request.project.CreateProjectRequest;
+import com.pipeline.wpe.dto.response.project.ProjectDetailResponse;
+import com.pipeline.wpe.dto.response.project.ProjectSummaryResponse;
+import com.pipeline.wpe.dto.request.project.UpdateProjectRequest;
+import com.pipeline.wpe.dto.request.project.UpdateProjectStatusRequest;
 import com.pipeline.wpe.exception.AccessDeniedException;
 import com.pipeline.wpe.exception.ConflictException;
 import com.pipeline.wpe.exception.ForbiddenException;

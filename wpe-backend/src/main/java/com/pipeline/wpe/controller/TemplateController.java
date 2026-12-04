@@ -1,7 +1,7 @@
 package com.pipeline.wpe.controller;
 
-import com.pipeline.wpe.dto.project.CloneTemplateRequest;
-import com.pipeline.wpe.dto.project.ProjectDetailResponse;
+import com.pipeline.wpe.dto.request.project.CloneTemplateRequest;
+import com.pipeline.wpe.dto.response.project.ProjectDetailResponse;
 import com.pipeline.wpe.security.CurrentUserProvider;
 import com.pipeline.wpe.service.TemplateCloneService;
 import io.swagger.v3.oas.annotations.Operation;

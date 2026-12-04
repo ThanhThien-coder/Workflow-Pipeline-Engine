@@ -1,6 +1,6 @@
 ' Nguồn: wpe-backend/src/main/java/com/pipeline/wpe/ — controller/(NodeController, RealtimeController, ArtifactController).java,
 '        service/engine/(StateMachineService, TaskOverdueScanner).java, service/event/(WorkflowEventPublisher, WorkflowEventConsumer,
-'        InvitationEventConsumer, SseEmitterService).java, service/ArtifactService.java, dto/artifact/ArtifactUrlValidator.java,
+'        InvitationEventConsumer, SseEmitterService).java, service/ArtifactService.java, common/validation/ArtifactUrlValidator.java,
 '        security/CurrentUserProvider.java, entity/*.java, repository/*.java, dto/**/*.java, common/enums/*.java,
 '        resources/db/migration/V1__init_schema.sql (luật xóa khóa ngoại)
 ' Class diagram thiết kế mảng C — Chạy task & Realtime (C8). Tên lớp, phương thức, kiểu giữ đúng như code

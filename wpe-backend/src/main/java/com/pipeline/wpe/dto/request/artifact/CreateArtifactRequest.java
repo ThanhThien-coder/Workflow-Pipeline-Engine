@@ -1,5 +1,7 @@
-package com.pipeline.wpe.dto.artifact;
+package com.pipeline.wpe.dto.request.artifact;
 
+
+import com.pipeline.wpe.common.validation.ValidArtifactUrl;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
