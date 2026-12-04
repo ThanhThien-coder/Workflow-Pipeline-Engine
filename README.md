@@ -6,10 +6,10 @@
 
 ## 🚀 Tính Năng Nổi Bật (Core Highlights)
 
-- 🔄 **Workflow State Machine**: 5 trạng thái (`LOCKED` ➔ `TODO` ➔ `IN_PROGRESS` ➔ `REVIEW` ➔ `DONE`) với cơ chế **Strict Review Gate** (chỉ Owner dự án được phê duyệt/từ chối).
+- 🔄 **Workflow State Machine**: 5 trạng thái (`LOCKED` ➔ `TODO` ➔ `IN_PROGRESS` ➔ `REVIEW` ➔ `DONE`) với cơ chế **Strict Review Gate** (chỉ Chủ dự án `OWNER` hoặc Quản lý `MANAGER` được phê duyệt/từ chối bài nộp).
 - 🕸️ **DAG Engine & Kahn Algorithm**: Tự động phát hiện chu trình (Cycle Detection), giải quyết phụ thuộc đa nhánh với chính sách gom nút (`AND` / `OR` Join) và tự động mở khóa downstream tasks khi tiền đề hoàn tất.
 - 🤖 **AI Diagnostics Worker**: Tích hợp Google Gemini API tự động phân tích nút thắt cổ chai, log sự cố và đề xuất giải pháp kỹ thuật lưu trữ đệm trong JSONB.
-- 👥 **Quản lý Không gian Dự án & RBAC**: Phân quyền chi tiết theo vai trò (`OWNER`, `COLLABORATOR`, `VIEWER`), chia sẻ báo cáo khách thông qua `GuestLink` có hạn sử dụng.
+- 👥 **Quản lý Không gian Dự án & RBAC**: Phân quyền chi tiết theo vai trò (`OWNER`, `MANAGER`, `COLLABORATOR`, `VIEWER`), chia sẻ báo cáo khách thông qua `GuestLink` có hạn sử dụng.
 - 🗄️ **Chuẩn Hóa Database 3NF & Flyway**: 16 bảng chuẩn hóa, tự động tạo cấu trúc và nạp dữ liệu mẫu ban đầu qua Flyway migration.
 - 📖 **Interactive Swagger UI**: Kiểm thử API trực quan ngay trên trình duyệt mà không cần cài đặt Postman.
 
