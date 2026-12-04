@@ -12,7 +12,7 @@ Workflow-Pipeline-Engine/
 ├── docs/
 │   ├── specs/                       <-- [SPOKES - SSOT] Đặc tả chuẩn đã chốt 100%
 │   │   ├── system-overview.md       (5 phân hệ & RBAC)
-│   │   ├── database-schema.md       (12 bảng chuẩn 3NF & ERD Mermaid)
+│   │   ├── database-schema.md       (16 bảng chuẩn 3NF & ERD Mermaid)
 │   │   ├── workflow-engine.md       (State Machine 4 cột & Thuật toán Kahn)
 │   │   ├── ai-diagnostics.md        (Cấu trúc JSON & Worker Gemini)
 │   │   └── backend-architecture.md  (Kiến trúc phân tầng Spring Boot 3 & Cẩm nang thư mục)
@@ -35,14 +35,14 @@ Toàn bộ thông số kỹ thuật chuẩn (Single Source of Truth - SSOT) nằ
 
 | Tài liệu | Mô tả | Liên kết |
 | :--- | :--- | :--- |
-| **System Overview & RBAC** | Kiến trúc 5 phân hệ cốt lõi & ma trận phân quyền RBAC | [system-overview.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/system-overview.md) |
-| **Database Schema** | 13 bảng chuẩn hóa 3NF, ràng buộc toàn vẹn & Mermaid ERD | [database-schema.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/database-schema.md) |
-| **Workflow Engine** | State Machine 4 cột trạng thái & Thuật toán Kahn (DAG Sort) | [workflow-engine.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/workflow-engine.md) |
-| **AI Diagnostics** | Schema JSON chẩn đoán sự cố & Cơ chế Gemini Worker | [ai-diagnostics.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/ai-diagnostics.md) |
-| **Backend Architecture** | Hướng dẫn phân tầng Spring Boot 3 & cẩm nang vận hành thư mục | [backend-architecture.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/backend-architecture.md) |
-| **FE-BE Integration Map** | Cẩm nang tích hợp chi tiết 10 cụm nghiệp vụ, 27 tính năng, DTO & Error Map | [FRONTEND_BACKEND_INTEGRATION_MAP.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/FRONTEND_BACKEND_INTEGRATION_MAP.md) |
-| **Team Development Guide** | Nhập môn HTTP API & Swagger, hướng dẫn cài môi trường, luật chơi Flyway & troubleshooting | [TEAM_DEVELOPMENT_GUIDE.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/TEAM_DEVELOPMENT_GUIDE.md) |
-| **Dev D Handover Guide** | Báo cáo chi tiết các API Cụm 7, 8, 9, danh sách 32 file và cẩm nang bàn giao | [DEV_D_IMPLEMENTATION_REPORT.md](file:///c:/STUDY/OOAD/Workflow-Pipeline-Engine/docs/DEV_D_IMPLEMENTATION_REPORT.md) |
+| **System Overview & RBAC** | Kiến trúc 5 phân hệ cốt lõi & ma trận phân quyền RBAC | [system-overview.md](docs/specs/system-overview.md) |
+| **Database Schema** | 13 bảng chuẩn hóa 3NF, ràng buộc toàn vẹn & Mermaid ERD | [database-schema.md](docs/specs/database-schema.md) |
+| **Workflow Engine** | State Machine 4 cột trạng thái & Thuật toán Kahn (DAG Sort) | [workflow-engine.md](docs/specs/workflow-engine.md) |
+| **AI Diagnostics** | Schema JSON chẩn đoán sự cố & Cơ chế Gemini Worker | [ai-diagnostics.md](docs/specs/ai-diagnostics.md) |
+| **Backend Architecture** | Hướng dẫn phân tầng Spring Boot 3 & cẩm nang vận hành thư mục | [backend-architecture.md](docs/specs/backend-architecture.md) |
+| **FE-BE Integration Map** | Cẩm nang tích hợp chi tiết 10 cụm nghiệp vụ, 27 tính năng, DTO & Error Map | [FRONTEND_BACKEND_INTEGRATION_MAP.md](docs/FRONTEND_BACKEND_INTEGRATION_MAP.md) |
+| **Team Development Guide** | Nhập môn HTTP API & Swagger, hướng dẫn cài môi trường, luật chơi Flyway & troubleshooting | [TEAM_DEVELOPMENT_GUIDE.md](docs/TEAM_DEVELOPMENT_GUIDE.md) |
+| **Dev D Handover Guide** | Báo cáo chi tiết các API Cụm 7, 8, 9, danh sách 32 file và cẩm nang bàn giao | [DEV_D_IMPLEMENTATION_REPORT.md](docs/DEV_D_IMPLEMENTATION_REPORT.md) |
 
 ---
 
@@ -79,9 +79,9 @@ Toàn bộ thông số kỹ thuật chuẩn (Single Source of Truth - SSOT) nằ
 ## 4. Kho Lưu trữ Lịch sử (Archive)
 
 Khi cần tra cứu lý do đằng sau các quyết định thiết kế cũ, các câu trả lời phản biện hoặc code nháp:
-- [docs/archive/README.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/archive/README.md)
-- [docs/archive/docs_for_db_bfd/](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/archive/docs_for_db_bfd): Phân tích logic nghiệp vụ, Q&A cơ sở dữ liệu ban đầu.
-- [docs/archive/docs-demo/](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/archive/docs-demo): Báo cáo kiểm định kiến trúc và đặc tả frontend cũ.
+- [docs/archive/README.md](docs/archive/README.md)
+- [docs/archive/docs_for_db_bfd/](docs/archive/docs_for_db_bfd): Phân tích logic nghiệp vụ, Q&A cơ sở dữ liệu ban đầu.
+- [docs/archive/docs-demo/](docs/archive/docs-demo): Báo cáo kiểm định kiến trúc và đặc tả frontend cũ.
 
 ---
 
@@ -103,9 +103,9 @@ Khi cần tra cứu lý do đằng sau các quyết định thiết kế cũ, c�
 > **Cảnh báo dành cho AI Agent khi khởi động phiên chat mới**: Dự án này đã hoàn thiện 100% tài liệu đặc tả kiến trúc (SSOT). **TUYỆT ĐỐI KHÔNG HỎI LẠI** người dùng các câu hỏi về nghiệp vụ, cấu trúc bảng, hay các quyết định đã được chốt trong tài liệu. (hỏi cũng được nhưng mà nhớ là xứng đáng thì hãy hỏi, nó làm hệ thống bị dở đi thì hỏi)
 
 1. **Luôn bắt đầu từ GEMINI.md**: Định vị chính xác phân hệ và file đặc tả liên quan trước khi đọc hoặc sửa code.
-2. **SSOT là tối thượng**: Mọi cấu trúc Database (13 bảng), quy trình kết nạp thành viên bất đồng bộ (`PROJECT_INVITATION` ➔ `PROJECT_MEMBER` sau khi Accept), logic DAG Kahn (phát hiện chu trình, AND/OR join), State Machine 5 trạng thái (`LOCKED`, `TODO`, `IN_PROGRESS`, `REVIEW`, `DONE`) và 27 endpoint API phải tuân thủ nghiêm ngặt các file trong [docs/specs/](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs) và [FRONTEND_BACKEND_INTEGRATION_MAP.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/FRONTEND_BACKEND_INTEGRATION_MAP.md).
+2. **SSOT là tối thượng**: Mọi cấu trúc Database (16 bảng), quy trình kết nạp thành viên bất đồng bộ (`PROJECT_INVITATION` ➔ `PROJECT_MEMBER` sau khi Accept), logic DAG Kahn (phát hiện chu trình, AND/OR join), State Machine 5 trạng thái (`LOCKED`, `TODO`, `IN_PROGRESS`, `REVIEW`, `DONE`) và 27 endpoint API phải tuân thủ nghiêm ngặt các file trong [docs/specs/](docs/specs) và [FRONTEND_BACKEND_INTEGRATION_MAP.md](docs/FRONTEND_BACKEND_INTEGRATION_MAP.md).
 3. **Không tự ý sửa file Migration đã chạy**: Tuyệt đối không sửa `V1`, `V2`, `V3` trong Flyway. Muốn đổi DB, tạo file mới `V4...`.
-4. **Không xóa dữ liệu Archive**: Thư mục [docs/archive/](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/archive) là dữ liệu đối chiếu lịch sử, không tự ý chỉnh sửa hay ghi đè.
+4. **Không xóa dữ liệu Archive**: Thư mục [docs/archive/](docs/archive) là dữ liệu đối chiếu lịch sử, không tự ý chỉnh sửa hay ghi đè.
 5. **Đồng bộ hóa Tài liệu**: Khi cập nhật API hoặc logic mới, luôn cập nhật ngược lại đặc tả tương ứng trong `docs/specs/` và bản đồ `GEMINI.md`.
 6. **Chuẩn mực Code Java/Spring Boot**:
    * **CẤM** dùng `@Data` trên JPA Entity (dùng `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@Builder`).
