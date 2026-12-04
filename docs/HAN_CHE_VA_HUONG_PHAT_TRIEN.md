@@ -23,12 +23,6 @@ Các entity lưu khóa ngoại dạng giá trị, ví dụ `NodeEntity.projectId
 
 **Hướng phát triển:** ở những chỗ cần truy vấn nối, thêm quan hệ `@ManyToOne(fetch = LAZY)` chỉ để đọc (`insertable = false, updatable = false`), đặt cạnh cột id hiện có, để không phải sửa code đang chạy.
 
-### 1.2. Mỗi API có hai đường dẫn `/api/v1/...` và `/api/...`
-
-Frontend chỉ gọi `/api/v1`. Đường `/api` được giữ lại để tương thích với các bản gọi cũ trong lúc chuyển đổi.
-
-**Hướng phát triển:** bỏ đường `/api`, chỉ giữ một phiên bản API.
-
 ## 2. Hạn chế đã biết
 
 | Hạn chế | Ảnh hưởng | Hướng phát triển |
@@ -37,8 +31,7 @@ Frontend chỉ gọi `/api/v1`. Đường `/api` được giữ lại để tư�
 | Kiểm quyền chưa thống nhất: có chỗ kiểm ở controller, có chỗ kiểm trong service; `@PreAuthorize` mới dùng cho khu vực admin | Dễ sót kiểm quyền khi thêm API mới | Gom kiểm quyền dự án về service, hoặc dùng `@PreAuthorize` gọi bean kiểm quyền dự án |
 | Cấu hình đọc bằng `@Value` ở 28 chỗ | Sai tên thuộc tính khó phát hiện | Gom vào các lớp `@ConfigurationProperties` có `@Validated` |
 | Chuyển entity sang DTO theo 3 cách: MapStruct, hàm `fromEntity` trong DTO, hàm viết tay trong service | Không nhất quán | Thống nhất dùng MapStruct |
-| 8 endpoint trả `Map<String, Object>` hoặc `ResponseEntity<?>` | Swagger không mô tả được cấu trúc response | Thay bằng DTO `record`. Riêng kết quả AI lưu dạng JSONB có cấu trúc linh hoạt nên giữ dạng `Map` |
-| Thư mục DTO có hai kiểu chia: `dto/project`, `dto/artifact` gom request và response; các phần khác tách `dto/request/...`, `dto/response/...` | Khó tìm file | Thống nhất một kiểu chia |
+| 4 endpoint còn trả `Map<String, Object>` hoặc `ResponseEntity<?>`: 2 API phân tích AI, tóm tắt AI cho khách, health check | Swagger không mô tả được cấu trúc response | Kết quả AI lưu dạng JSONB có cấu trúc linh hoạt nên tạm giữ `Map`; khi cấu trúc ổn định thì định nghĩa DTO. Health check chuyển sang Actuator (dòng dưới) |
 | 58 chỗ báo lỗi đầu vào bằng `IllegalArgumentException` | Đều trả mã chung `BAD_REQUEST`, frontend không phân biệt được loại lỗi | Dùng `BadRequestException` với mã lỗi riêng |
 | Hầu hết API danh sách chưa phân trang; mới có nhật ký admin dùng `Pageable` | Chậm khi dữ liệu lớn | Thêm `Pageable` cho danh sách dự án, thông báo, nhật ký hoạt động |
 | Đăng nhập chưa giới hạn số lần thử (quên mật khẩu đã có thời gian chờ gửi lại) | Có thể bị dò mật khẩu | Thêm rate limiting, ví dụ Bucket4j theo IP và email |
@@ -53,6 +46,6 @@ Frontend chỉ gọi `/api/v1`. Đường `/api` được giữ lại để tư�
 
 1. **Test tích hợp với PostgreSQL thật.** Làm trước tiên để các thay đổi lớn phía sau có lưới an toàn.
 2. **Bảo mật:** giới hạn số lần đăng nhập, nâng phiên bản Spring Boot.
-3. **Hợp đồng API:** phân trang, thay `Map` bằng DTO, mã lỗi riêng, bỏ đường `/api`.
-4. **Cấu trúc code:** `@ConfigurationProperties`, thống nhất MapStruct và thư mục DTO, tách các service lớn, thống nhất kiểm quyền.
+3. **Hợp đồng API:** phân trang, DTO cho kết quả AI, mã lỗi riêng.
+4. **Cấu trúc code:** `@ConfigurationProperties`, thống nhất MapStruct, tách các service lớn, thống nhất kiểm quyền.
 5. **Vận hành:** Actuator, pub/sub cho SSE khi cần chạy nhiều instance.
