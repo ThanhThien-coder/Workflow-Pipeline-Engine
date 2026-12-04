@@ -1,4 +1,4 @@
-' Nguồn: wpe-backend/src/main/java/com/pipeline/wpe/controller/AiDiagnosticController.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiDiagnosticService.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ProjectAuthorizationService.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiServiceClient.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiServiceClientImpl.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/NodeRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/ProjectFeedbackRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/ProjectRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/exception/GlobalExceptionHandler.java
+' Nguồn: wpe-backend/src/main/java/com/pipeline/wpe/controller/AiDiagnosticController.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiDiagnosticService.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ProjectAuthorizationService.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiServiceClient.java, wpe-backend/src/main/java/com/pipeline/wpe/service/ai/MockAiServiceClient.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/NodeRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/ProjectFeedbackRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/repository/ProjectRepository.java, wpe-backend/src/main/java/com/pipeline/wpe/exception/GlobalExceptionHandler.java
 @startuml seq-chan-doan-ai
 autonumber
 skinparam shadowing false
@@ -15,7 +15,7 @@ entity ":ProjectFeedbackRepository" as FeedbackRepo
 participant ":AiServiceClient" as AiClient
 
 note over AiClient
-  Cài đặt chọn bằng app.ai.mode: mock (AiServiceClientImpl, mặc định)
+  Cài đặt chọn bằng app.ai.mode: mock (MockAiServiceClient, mặc định)
   hoặc http (HttpAiServiceClient gọi microservice AI Python,
   lỗi thì quay về dữ liệu giả). Xem docs/specs/ai-service-contract.md.
 end note

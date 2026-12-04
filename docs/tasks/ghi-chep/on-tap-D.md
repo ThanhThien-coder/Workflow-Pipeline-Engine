@@ -163,7 +163,7 @@ Cần cả hai: token ngắn để an toàn, token dài để không phải đă
 
 AI là **microservice Python riêng** (thầy yêu cầu microservice), do bạn khác làm. Mình đã lỡ làm CPM trong Java (#21) rồi **hoàn tác** (#29). Phía Java chỉ còn **cổng nối**:
 - `AI_MODE=http` (mặc định): `HttpAiServiceClient` gửi `POST {AI_SERVICE_URL}/api/ai/diagnose` kèm task, cạnh, góp ý; lỗi/quá giờ thì trả 503 `AI_SERVICE_UNAVAILABLE`, không còn dữ liệu giả.
-- `AI_MODE=mock`: `AiServiceClientImpl` trả dữ liệu giả, chỉ dùng để demo.
+- `AI_MODE=mock`: `MockAiServiceClient` trả dữ liệu giả, chỉ dùng để demo.
 - Hợp đồng: `docs/specs/ai-service-contract.md`.
 
 **Có thể bị hỏi:** *Mẫu thiết kế nào?* — **Strategy**: `AiDiagnosticService` chỉ phụ thuộc interface `AiServiceClient`; 2 cài đặt hoán đổi bằng cấu hình (`@ConditionalOnProperty`). Đây cũng là **Dependency Inversion**.
@@ -201,7 +201,7 @@ Thư mục `docs/ooad/D-du-an/`. **Bạn tự xuất PNG**: mở `.puml` bằng 
 
 **Câu hỏi bảo vệ D8**
 1. *Vẽ lại sequence "Mời thành viên → chấp nhận" trong 10 phút* — luyện bằng cách che file `seq-moi-thanh-vien.puml` rồi vẽ: Chủ dự án → `ProjectInvitationController.createInvitation` → `ProjectInvitationService.sendInvitation` (kiểm owner → tìm người → kiểm đã là thành viên → kiểm lời mời PENDING → `save`) → `NotificationRepository.save` → `WorkflowEventPublisher.publishInvitationCreated` ⇢ RabbitMQ (bất đồng bộ) → Người được mời → `acceptInvitation` (kiểm người nhận, PENDING, hạn) → `save(ACCEPTED)` → `save(new ProjectMemberEntity)` → `publishInvitationAccepted`.
-2. *Dependency Inversion và Strategy ở đâu?* — `AiDiagnosticService` ⇢ interface `AiServiceClient` ⇠ `AiServiceClientImpl`, `HttpAiServiceClient` (realization). Frontend: `container.ts` + các interface `I…Service`.
+2. *Dependency Inversion và Strategy ở đâu?* — `AiDiagnosticService` ⇢ interface `AiServiceClient` ⇠ `MockAiServiceClient`, `HttpAiServiceClient` (realization). Frontend: `container.ts` + các interface `I…Service`.
 3. *`ProjectMemberEntity` là lớp kết hợp giữa?* — Giữa **`ProjectEntity`** và **`UserEntity`**: Dự án `1` — `*` Thành viên, Người dùng `1` — `*` Thành viên (từ V10, 1 người có thể có nhiều dòng theo các lần vào).
 
 ---

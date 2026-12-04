@@ -1,4 +1,4 @@
-' Nguồn: wpe-backend/src/main/java/com/pipeline/wpe/controller/ (ProjectController.java, ProjectInvitationController.java, ProjectMemberController.java, NodeAssignmentController.java, PipelineTemplateController.java, GuestGatewayController.java, FeedbackQueueController.java, AiDiagnosticController.java), wpe-backend/src/main/java/com/pipeline/wpe/service/ (ProjectService.java, ProjectInvitationService.java, ProjectMemberService.java, NodeAssignmentService.java, ProjectAuthorizationService.java, PipelineTemplateService.java, TemplateCloneService.java, GuestGatewayService.java, FeedbackQueueService.java, InvitationExpiryJob.java), wpe-backend/src/main/java/com/pipeline/wpe/service/ai/ (AiDiagnosticService.java, AiServiceClient.java, AiServiceClientImpl.java, HttpAiServiceClient.java, AiDiagnosisRequest.java), wpe-backend/src/main/java/com/pipeline/wpe/service/event/ (InvitationEventConsumer.java), wpe-backend/src/main/java/com/pipeline/wpe/entity/ (ProjectEntity.java, ProjectMemberEntity.java, ProjectInvitationEntity.java, GuestLinkEntity.java, ProjectFeedbackEntity.java, PipelineTemplateEntity.java, UserEntity.java), wpe-backend/src/main/java/com/pipeline/wpe/common/enums/ (ProjectStatus.java, ProjectRole.java, InvitationStatus.java, FeedbackStatus.java, ReviewerRole.java, TemplateVisibility.java)
+' Nguồn: wpe-backend/src/main/java/com/pipeline/wpe/controller/ (ProjectController.java, ProjectInvitationController.java, ProjectMemberController.java, NodeAssignmentController.java, PipelineTemplateController.java, GuestGatewayController.java, FeedbackQueueController.java, AiDiagnosticController.java), wpe-backend/src/main/java/com/pipeline/wpe/service/ (ProjectService.java, ProjectInvitationService.java, ProjectMemberService.java, NodeAssignmentService.java, ProjectAuthorizationService.java, PipelineTemplateService.java, TemplateCloneService.java, GuestGatewayService.java, FeedbackQueueService.java, InvitationExpiryJob.java), wpe-backend/src/main/java/com/pipeline/wpe/service/ai/ (AiDiagnosticService.java, AiServiceClient.java, MockAiServiceClient.java, HttpAiServiceClient.java, AiDiagnosisRequest.java), wpe-backend/src/main/java/com/pipeline/wpe/service/event/ (InvitationEventConsumer.java), wpe-backend/src/main/java/com/pipeline/wpe/entity/ (ProjectEntity.java, ProjectMemberEntity.java, ProjectInvitationEntity.java, GuestLinkEntity.java, ProjectFeedbackEntity.java, PipelineTemplateEntity.java, UserEntity.java), wpe-backend/src/main/java/com/pipeline/wpe/common/enums/ (ProjectStatus.java, ProjectRole.java, InvitationStatus.java, FeedbackStatus.java, ReviewerRole.java, TemplateVisibility.java)
 
 @startuml class-du-an-dich-vu
 !pragma layout smetana
@@ -150,10 +150,10 @@ package "Service Layer" {
     + requestDiagnosis(project : ProjectEntity, nodes : List<NodeEntity>, openFeedbacks : List<ProjectFeedbackEntity>) : Map<String, Object>
   }
 
-  class AiServiceClientImpl {
+  class MockAiServiceClient {
     + requestDiagnosis(project : ProjectEntity, nodes : List<NodeEntity>, openFeedbacks : List<ProjectFeedbackEntity>) : Map<String, Object>
   }
-  note right of AiServiceClientImpl : Cài đặt giả (app.ai.mode=mock, mặc định)\nvà làm dự phòng khi microservice lỗi
+  note right of MockAiServiceClient : Cài đặt giả (app.ai.mode=mock, mặc định)\nvà làm dự phòng khi microservice lỗi
 
   class HttpAiServiceClient {
     + requestDiagnosis(project : ProjectEntity, nodes : List<NodeEntity>, openFeedbacks : List<ProjectFeedbackEntity>) : Map<String, Object>
@@ -196,10 +196,10 @@ FeedbackQueueService ..> ProjectAuthorizationService
 AiDiagnosticService ..> ProjectAuthorizationService
 AiDiagnosticService ..> AiServiceClient
 
-AiServiceClientImpl ..|> AiServiceClient
+MockAiServiceClient ..|> AiServiceClient
 HttpAiServiceClient ..|> AiServiceClient
 HttpAiServiceClient ..> AiDiagnosisRequest
-HttpAiServiceClient ..> AiServiceClientImpl : dự phòng
+HttpAiServiceClient ..> MockAiServiceClient : dự phòng
 @enduml
 
 @startuml class-du-an-thuc-the
