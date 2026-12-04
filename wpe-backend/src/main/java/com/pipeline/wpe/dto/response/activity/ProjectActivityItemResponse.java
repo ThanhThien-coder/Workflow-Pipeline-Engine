@@ -3,7 +3,7 @@ package com.pipeline.wpe.dto.response.activity;
 import java.time.Instant;
 
 /**
- * DTO phản hồi một dòng nhật ký hoạt động của dự án (FC5).
+ * DTO phản hồi một dòng nhật ký hoạt động của dự án.
  * Lưu ý: Với các node/task, hệ thống chỉ phản ánh trạng thái hiện tại và lần cập nhật gần nhất
  * (DB không lưu lịch sử từng lần chuyển trạng thái).
  * actorId / actorAvatarUrl là null khi người làm là hệ thống hoặc không xác định (vd. khách góp ý).

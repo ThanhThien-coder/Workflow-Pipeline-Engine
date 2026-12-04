@@ -212,7 +212,7 @@ public class GuestGatewayService {
         long feedbackResolved = projectFeedbackRepository.countByProjectIdAndStatus(project.getId(), FeedbackStatus.RESOLVED);
         List<PhaseDependencyEntity> phaseDependencies = workflowGraphService.loadPhaseDependencies(project.getId());
 
-        // G25: số liệu thật thay cho số giả. DB không lưu thời điểm DONE riêng nên dùng updatedAt của task DONE.
+        // Số liệu tính từ dữ liệu thật. DB không lưu thời điểm DONE riêng nên dùng updatedAt của task DONE.
         Instant now = Instant.now();
         List<GuestOverviewResponse.GuestVelocityPointDto> velocity = buildVelocity(nodes, now);
         List<GuestOverviewResponse.GuestActivityDto> recentActivities = buildRecentActivity(nodes, usersById, now);
@@ -640,7 +640,7 @@ public class GuestGatewayService {
             throw new ForbiddenException("REVOKED_GUEST", "This share link has expired.");
         }
 
-        // G25: khách xem được mọi trạng thái (kể cả DRAFT) trừ dự án đã lưu trữ
+        // Khách xem được mọi trạng thái (kể cả DRAFT) trừ dự án đã lưu trữ
         ProjectEntity project = authorizationService.getProjectOrThrow(guestLink.getProjectId());
         if (project.getStatus() == ProjectStatus.ARCHIVED) {
             throw new ForbiddenException("REVOKED_GUEST", "This project has been archived and is no longer shared.");

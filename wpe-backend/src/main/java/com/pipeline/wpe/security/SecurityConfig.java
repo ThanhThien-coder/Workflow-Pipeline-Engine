@@ -18,7 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity // để A6 dùng @PreAuthorize
+@EnableMethodSecurity // bật @PreAuthorize (AdminController dùng hasRole('ADMIN'))
 public class SecurityConfig {
 
     private final JsonAuthenticationEntryPoint authenticationEntryPoint;

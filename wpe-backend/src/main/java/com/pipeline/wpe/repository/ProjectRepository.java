@@ -31,7 +31,7 @@ public interface ProjectRepository extends JpaRepository<ProjectEntity, Long> {
         return findAllAccessibleProjects(userId);
     }
 
-    /** B3: giữ chỗ chạy AI nguyên tử. Trả 1 nếu giữ được (chưa có hoặc đã quá ngưỡng), 0 nếu đang trong cooldown. */
+    /** Giữ chỗ chạy AI nguyên tử. Trả 1 nếu giữ được (chưa có hoặc đã quá ngưỡng), 0 nếu đang trong cooldown. */
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Transactional
     @Query("UPDATE ProjectEntity p SET p.aiRequestedAt = :now WHERE p.id = :projectId AND (p.aiRequestedAt IS NULL OR p.aiRequestedAt < :threshold)")

@@ -33,7 +33,7 @@ public class CurrentUserProvider {
      * 2. Request CÓ credentials (header Authorization hoặc access_token cho SSE) mà không có principal
      *    (token sai, hết hạn, tv lệch, user khóa) -> trả rỗng, KHÔNG rơi về user debug.
      * 3. Request KHÔNG có credentials và bật chế độ dev (debugUserIdEnabled=true): đọc header
-     *    X-Debug-User-Id, không có thì dùng defaultDebugUserId. Giữ cơ chế này cho tới X1.
+     *    X-Debug-User-Id, không có thì dùng defaultDebugUserId. Chỉ profile dev bật cờ này.
      */
     public Optional<Long> getCurrentUserId() {
         Optional<Long> authenticated = getAuthenticatedUserId();

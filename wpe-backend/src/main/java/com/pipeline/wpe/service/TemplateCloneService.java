@@ -193,7 +193,7 @@ public class TemplateCloneService {
 
         // 1. Nhân bản các WorkPhase từ Template graphData
         List<Map<String, Object>> phasesData = (List<Map<String, Object>>) graphData.get("phases");
-        Long firstPhaseId = null; // phase đầu tiên: nơi nhận node template thiếu phaseId (S05)
+        Long firstPhaseId = null; // phase đầu tiên: nơi nhận node template thiếu phaseId
         if (phasesData != null) {
             int order = 0;
             for (Map<String, Object> p : phasesData) {

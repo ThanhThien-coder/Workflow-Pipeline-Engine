@@ -101,8 +101,8 @@ public class RabbitMQConfig {
         return BindingBuilder.bind(aiDiagnosticsQueue).to(workflowExchange).with(ROUTING_KEY_AI_DIAGNOSTICS);
     }
 
-    // 5b. Queue 4: Lời mời (C2). Trước đây lời mời đi routing key wpe.notification.invitation_* nên rơi vào queue
-    // thông báo, bị đọc nhầm thành NotificationEvent rỗng và bỏ qua. Giờ có queue riêng.
+    // 5b. Queue 4: Lời mời. Tách riêng khỏi queue thông báo vì payload khác kiểu NotificationEvent,
+    // dùng chung queue thì consumer thông báo đọc nhầm.
     @Bean
     public Queue invitationQueue() {
         Map<String, Object> args = new HashMap<>();

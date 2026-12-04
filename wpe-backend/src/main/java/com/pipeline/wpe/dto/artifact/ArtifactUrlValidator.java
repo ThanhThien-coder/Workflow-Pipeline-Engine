@@ -8,7 +8,7 @@ import java.net.URISyntaxException;
 import java.util.Locale;
 
 /**
- * Kiểm link tài nguyên/minh chứng (C4): chỉ nhận {@code http}/{@code https}, phải có host, tối đa 500 ký tự.
+ * Kiểm link tài nguyên/minh chứng: chỉ nhận {@code http}/{@code https}, phải có host, tối đa 500 ký tự.
  *
  * <p>Vì sao: link được hiển thị cho cả nhóm và khách bấm vào. Link {@code javascript:...} hay {@code data:...} khi bấm
  * sẽ chạy mã trong trình duyệt người bấm (XSS). Regex "bắt đầu bằng http" là chưa đủ (lọt {@code http:///abc} thiếu host),

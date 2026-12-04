@@ -20,10 +20,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * S05: dọn task "mồ côi" (phase_id IS NULL). Trước TASK_68, xóa phase chỉ đặt phase_id = NULL nên các task này
+ * Dọn task "mồ côi" (phase_id IS NULL) còn sót từ phiên bản cũ (khi đó xóa phase chỉ đặt phase_id = NULL). Các task này
  * không hiện trên đồ thị nhưng vẫn bị đếm ở Overview, trang khách, AI và vẫn giữ dây phụ thuộc.
  * Idempotent: chạy lần 2 không còn node mồ côi nên không làm gì.
- * Theo quyết định của Thiện (19/11): xóa hết, kể cả task IN_PROGRESS/REVIEW/DONE (dữ liệu hiện chỉ là dữ liệu test).
+ * Xóa hết, kể cả task IN_PROGRESS/REVIEW/DONE. Tắt bằng {@code CLEANUP_ORPHAN_NODES=false}.
  */
 @Slf4j
 @Service

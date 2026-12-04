@@ -16,7 +16,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * FC5 — Dịch vụ tổng hợp nhật ký hoạt động của dự án từ dữ liệu hiện có (chỉ đọc, không tạo bảng mới).
+ * Dịch vụ tổng hợp nhật ký hoạt động của dự án từ dữ liệu hiện có (chỉ đọc, không tạo bảng mới).
  * Lưu ý quan trọng: Với các công việc (node/task), cơ sở dữ liệu không lưu lịch sử từng lần chuyển trạng thái,
  * do đó nhật ký chỉ phản ánh trạng thái hiện tại và thời điểm cập nhật gần nhất (node.updated_at).
  */

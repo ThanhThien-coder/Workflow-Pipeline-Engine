@@ -26,7 +26,7 @@ import java.util.Set;
  * {@code tv == users.token_version} và {@code is_locked = false}. Hợp lệ thì đặt SecurityContext
  * (principal = userId kiểu Long, authority = ROLE_&lt;system_role&gt;).
  * <p>
- * Ở giai đoạn này (trước X1) filter KHÔNG chặn request khi token sai: chỉ không đặt principal.
+ * Filter KHÔNG chặn request khi token sai: chỉ không đặt principal.
  * {@link CurrentUserProvider} sẽ trả 401 TOKEN_EXPIRED khi có credentials mà không có principal.
  * <p>
  * Không đánh dấu @Component để Spring Boot không tự đăng ký thêm một lần nữa ở servlet container

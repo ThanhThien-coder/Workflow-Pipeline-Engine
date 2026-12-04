@@ -41,7 +41,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Công cụ demo để test đồ án (TASK_68, #24). CHỈ dùng khi app.demo-tools.enabled=true.
+ * Công cụ demo để test đồ án. CHỈ dùng khi app.demo-tools.enabled=true.
  * Các thao tác ở đây cố ý bỏ qua luật nghiệp vụ (hạn chót, máy trạng thái...), không dùng cho vận hành thật.
  * Tắt thì mọi thao tác (trừ isEnabled) ném 404; bật thì chỉ chủ dự án hoặc ADMIN hệ thống được dùng.
  */
