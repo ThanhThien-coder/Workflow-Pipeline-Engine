@@ -121,7 +121,7 @@ Khi bạn viết xong một API (ví dụ: Đăng nhập hoặc Tạo Task):
 ### 4. CORS là gì và tại sao lại có file `WebCorsConfig`?
 * Khi trình duyệt mở trang web ở `http://localhost:5173` (React), trình duyệt có cơ chế bảo vệ nghiêm ngặt mang tên **Same-Origin Policy**: Cấm trang web ở cổng này tự tiện bắn request âm thầm sang một server ở cổng khác (`localhost:8080`).
 * Nếu Backend không cho phép, trình duyệt sẽ chặn đứng và báo lỗi đỏ lòm: `CORS policy: No 'Access-Control-Allow-Origin' header is present`.
-* File [WebCorsConfig.java](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/wpe-backend/src/main/java/com/pipeline/wpe/config/WebCorsConfig.java) của chúng ta đóng vai trò là **"tờ giấy cấp phép thông hành"**: Nó bảo với trình duyệt rằng *"Tôi là Spring Boot, tôi chính thức cho phép React ở cổng 5173 được quyền gửi request và nhận dữ liệu từ tôi!"*. Nhờ vậy hệ thống mới chạy trơn tru mà không bị trình duyệt chặn!
+* File [WebCorsConfig.java](../wpe-backend/src/main/java/com/pipeline/wpe/config/WebCorsConfig.java) của chúng ta đóng vai trò là **"tờ giấy cấp phép thông hành"**: Nó bảo với trình duyệt rằng *"Tôi là Spring Boot, tôi chính thức cho phép React ở cổng 5173 được quyền gửi request và nhận dữ liệu từ tôi!"*. Nhờ vậy hệ thống mới chạy trơn tru mà không bị trình duyệt chặn!
 
 ---
 
@@ -180,7 +180,7 @@ Sau khi đã cài đủ 4 công cụ ở Phần 1, làm đúng 4 bước sau đ�
        $env:SPRING_PROFILES_ACTIVE="dev"; ./mvnw spring-boot:run
        ```
    > ⚠️ **Lưu ý**: Nếu không bật profile `dev`, backend đòi đủ biến môi trường như production (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `RABBITMQ_USERNAME`, `RABBITMQ_PASSWORD`, `JWT_SECRET`) và mọi API cần token.
-3. **Flyway tự động chạy**: Khi ứng dụng khởi động, thư viện Flyway sẽ tự kết nối vào Docker, tự động chạy tạo **12 bảng chuẩn 3NF** và nạp sẵn tài khoản test, project mẫu trong **0.2 giây**!
+3. **Flyway tự động chạy**: Khi ứng dụng khởi động, thư viện Flyway sẽ tự kết nối vào Docker, tự động chạy tạo **16 bảng chuẩn 3NF** và nạp sẵn tài khoản test, project mẫu!
 4. Màn hình console hiện dòng:  
    `Started WpeApplication in ... seconds` ➔ **Thành công 100%!**
 
@@ -194,7 +194,7 @@ Sau khi đã cài đủ 4 công cụ ở Phần 1, làm đúng 4 bước sau đ�
    * **Password**: `wpe_password`
 3. Ở tab phụ bên cạnh mang tên **PostgreSQL**, tích chọn: **☑ Show all databases**.
 4. Quay lại bấm **Test Connection** ➔ Hiện chữ **Connected** màu xanh lá cây ➔ Bấm **Finish**.
-5. Mở cây thư mục bên trái: `wpe_db` ➔ `Schemas` ➔ `public` ➔ **`Tables`**: Bạn sẽ thấy đủ 12 bảng và dữ liệu mẫu có sẵn để xem trực tiếp!
+5. Mở cây thư mục bên trái: `wpe_db` ➔ `Schemas` ➔ `public` ➔ **`Tables`**: Bạn sẽ thấy đủ 16 bảng và dữ liệu mẫu có sẵn để xem trực tiếp!
 
 ### Bước 5: Bảng Tài khoản Test & Dữ liệu Seed Sẵn có (Không cần tự tạo tài khoản)
 Hệ thống đã nạp sẵn 3 tài khoản qua file `V2__seed_initial_data.sql`. Mọi tài khoản đều dùng chung **mật khẩu mặc định**:
@@ -288,7 +288,7 @@ npm test              # chạy toàn bộ test Vitest
 
 ## PHẦN 4: QUY CHUẨN KHI CODE 1 TÍNH NĂNG BACKEND (LAYERED ARCHITECTURE)
 
-Mọi tính năng đều phải tuân thủ kiến trúc phân tầng đã định nghĩa tại [docs/specs/backend-architecture.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/backend-architecture.md). 
+Mọi tính năng đều phải tuân thủ kiến trúc phân tầng đã định nghĩa tại [docs/specs/backend-architecture.md](specs/backend-architecture.md). 
 
 Khi bạn được giao làm 1 API (ví dụ: Tạo dự án mới), hãy làm tuần tự theo 6 bước:
 
@@ -299,7 +299,7 @@ Khi bạn được giao làm 1 API (ví dụ: Tạo dự án mới), hãy làm t
 ```
 
 ### Chi tiết từng bước:
-1. **Đọc Hợp đồng (Spec)**: Mở file [docs/FRONTEND_BACKEND_INTEGRATION_MAP.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/FRONTEND_BACKEND_INTEGRATION_MAP.md) tìm đúng API của mình (xem URL, method, Request JSON, Response JSON và mã lỗi trả về).
+1. **Đọc Hợp đồng (Spec)**: Mở file [docs/FRONTEND_BACKEND_INTEGRATION_MAP.md](FRONTEND_BACKEND_INTEGRATION_MAP.md) tìm đúng API của mình (xem URL, method, Request JSON, Response JSON và mã lỗi trả về).
 2. **Tạo DTO (dùng Java `record`)**:
    * Trong `dto/request/`: Tạo record nhận dữ liệu từ React (ví dụ: `CreateProjectRequest`).
    * Trong `dto/response/`: Tạo record trả dữ liệu về (ví dụ: `ProjectSummaryResponse`).

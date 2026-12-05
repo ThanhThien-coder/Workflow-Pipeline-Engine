@@ -17,9 +17,9 @@ import java.util.*;
 @Slf4j
 @Service
 @ConditionalOnProperty(prefix = "app.ai", name = "mode", havingValue = "mock")
-public class AiServiceClientImpl implements AiServiceClient {
+public class MockAiServiceClient implements AiServiceClient {
 
-    public AiServiceClientImpl() {
+    public MockAiServiceClient() {
     }
 
     @Override

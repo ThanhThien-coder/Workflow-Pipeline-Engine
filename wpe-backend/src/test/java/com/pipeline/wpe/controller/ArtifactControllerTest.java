@@ -1,7 +1,7 @@
 package com.pipeline.wpe.controller;
 
 import com.pipeline.wpe.common.enums.ArtifactType;
-import com.pipeline.wpe.dto.artifact.ArtifactResponse;
+import com.pipeline.wpe.dto.response.artifact.ArtifactResponse;
 import com.pipeline.wpe.exception.UnauthorizedException;
 import com.pipeline.wpe.security.CurrentUserProvider;
 import com.pipeline.wpe.service.ArtifactService;

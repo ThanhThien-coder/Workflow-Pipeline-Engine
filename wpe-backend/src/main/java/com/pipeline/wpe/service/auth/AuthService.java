@@ -70,7 +70,7 @@ public class AuthService {
 
     @Transactional
     public AuthResponse login(LoginRequest request) {
-        // G22: chỉ đăng nhập bằng email (username có thể trùng). Trường request vẫn tên là username để không đổi contract.
+        // Chỉ đăng nhập bằng email (username có thể trùng). Trường request vẫn tên là username để không đổi contract.
         String identifier = request.username().trim();
         UserEntity user = identifier.contains("@")
             ? userRepository.findByEmailIgnoreCase(identifier).orElse(null)

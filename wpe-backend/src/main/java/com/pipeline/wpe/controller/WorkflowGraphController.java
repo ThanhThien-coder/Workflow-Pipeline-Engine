@@ -13,7 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping({"/api/v1", "/api"})
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @Tag(name = "04. DAG Canvas & Workflow Graph", description = "Quản lý Đồ thị 2 tầng, Phân kỳ Macro, Nút công việc và Thuật toán Kahn (Dev B)")
 public class WorkflowGraphController {

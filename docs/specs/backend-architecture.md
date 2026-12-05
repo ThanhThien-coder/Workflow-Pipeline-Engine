@@ -22,7 +22,7 @@ Thay vì viết tất cả code vào một file dài nghìn dòng, chúng ta áp
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                                 FRONTEND REACT 18 (CLIENT)                             │
-│                  Gửi HTTP Request (POST /api/nodes/12/status, JSON Body)               │
+│                  Gửi HTTP Request (POST /api/v1/nodes/12/status, JSON Body)               │
 └─────────────────────────────────────────┬──────────────────────────────────────────────┘
                                           │ (1) Gửi Request JSON qua Internet
                                           ▼
@@ -89,7 +89,7 @@ src/main/java/com/pipeline/wpe/
 ---
 
 ### 3.1 Thư mục `entity/` — Lớp Thực thể Dữ liệu
-* **Nó là gì?**: Là các Class Java đại diện 1-1 cho các bảng trong PostgreSQL (theo đặc tả 13 bảng chuẩn 3NF tại [database-schema.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/specs/database-schema.md)).
+* **Nó là gì?**: Là các Class Java đại diện 1-1 cho các bảng trong PostgreSQL (theo đặc tả các bảng chuẩn 3NF tại [database-schema.md](database-schema.md)).
 * **Tại sao cần có?**: Ngôn ngữ Java thao tác trên **Đối tượng (Object)** trong bộ nhớ, còn CSDL lưu trữ theo **Dòng & Cột (Relational Table)**. Entity là cầu nối để thư viện Hibernate tự động chuyển dòng dữ liệu thành Object Java.
 * **Quy tắc vàng khi code**:
   * **TUYỆT ĐỐI KHÔNG DÙNG `@Data`** của Lombok trên Entity (vì `@Data` sinh `toString()` và `hashCode()` gây lỗi đệ quy vô tận `StackOverflowError` khi 2 bảng trỏ vào nhau).
@@ -119,7 +119,7 @@ src/main/java/com/pipeline/wpe/
 * **Tại sao không trả trực tiếp `Entity` ra ngoài Frontend?**:
   1. **Bảo mật**: Entity chứa các thông tin nhạy cảm như `password_hash`, `token_version`. Nếu trả thẳng Entity ra ngoài, hacker có thể đọc được mã băm mật khẩu!
   2. **Tránh lỗi đệ quy JSON**: Khi Entity A trỏ sang Entity B và B trỏ ngược lại A, Jackson JSON Serializer sẽ rơi vào vòng lặp vô tận gây sập server.
-  3. **Độc lập với CSDL**: CSDL có thể đổi tên cột, nhưng API contract với Frontend React phải giữ nguyên không đổi (tuân thủ [FRONTEND_BACKEND_INTEGRATION_MAP.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/FRONTEND_BACKEND_INTEGRATION_MAP.md)).
+  3. **Độc lập với CSDL**: CSDL có thể đổi tên cột, nhưng API contract với Frontend React phải giữ nguyên không đổi (tuân thủ [FRONTEND_BACKEND_INTEGRATION_MAP.md](../FRONTEND_BACKEND_INTEGRATION_MAP.md)).
 * **Quy chuẩn**: Sử dụng **Java 17 `record`** để DTO có tính bất biến (Immutable), cú pháp cực kỳ gọn:
   ```java
   public record UpdateTaskStatusRequest(
@@ -236,14 +236,14 @@ Hãy xem chuyện gì xảy ra khi một Thành viên bấm nút **"Nộp bài n
 ```text
 [Frontend React: Bấm Nộp bài kèm link Figma]
     │
-    │  (1) Gửi POST /api/nodes/15/submit kèm JSON: { "artifact": { "url": "figma.com/..." }, "version": 1 }
+    │  (1) Gửi POST /api/v1/nodes/15/submit kèm JSON: { "artifact": { "url": "figma.com/..." }, "version": 1 }
     ▼
 [JwtAuthFilter]
     │  - Bóc JWT Token từ Header: Xác nhận đây là user ID = 2 (Sarah).
     │  - Token hợp lệ -> Cho phép đi tiếp vào Controller.
     ▼
 [NodeController]
-    │  - Bắt đúng URL POST /api/nodes/15/submit.
+    │  - Bắt đúng URL POST /api/v1/nodes/15/submit.
     │  - Gọi nodeService.submitTask(15L, request, currentUser).
     ▼
 [NodeService (Business Logic Core)]
@@ -287,7 +287,7 @@ Hãy xem chuyện gì xảy ra khi một Thành viên bấm nút **"Nộp bài n
 > **Lời khuyên cho các thành viên mới**:
 > Khi được giao làm 1 tính năng mới (ví dụ: Tạo dự án mới):
 > 1. Vào **`entity/`** xem bảng tương ứng (`ProjectEntity`).
-> 2. Vào **`dto/`** tạo Request DTO và Response DTO theo đặc tả [FRONTEND_BACKEND_INTEGRATION_MAP.md](file:///c:/Users/Admin/Desktop/J2EE/Workflow-Pipeline-Engine/docs/FRONTEND_BACKEND_INTEGRATION_MAP.md).
+> 2. Vào **`dto/`** tạo Request DTO và Response DTO theo đặc tả [FRONTEND_BACKEND_INTEGRATION_MAP.md](../FRONTEND_BACKEND_INTEGRATION_MAP.md).
 > 3. Vào **`repository/`** khai báo hàm tìm kiếm nếu cần (`ProjectRepository`).
 > 4. Vào **`service/`** viết hàm xử lý nghiệp vụ (`ProjectService`).
 > 5. Vào **`controller/`** mở endpoint `@PostMapping` nhận request (`ProjectController`).

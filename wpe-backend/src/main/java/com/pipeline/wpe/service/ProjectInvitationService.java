@@ -75,7 +75,7 @@ public class ProjectInvitationService {
         UserEntity inviter = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("Inviter not found"));
 
-        // G22: chỉ mời bằng email (username có thể trùng). Tên trường request giữ nguyên để không đổi contract.
+        // Chỉ mời bằng email (username có thể trùng). Tên trường request giữ nguyên để không đổi contract.
         String email = request.inviteeEmailOrUsername().trim();
         if (!EMAIL_PATTERN.matcher(email).matches()) {
             throw new IllegalArgumentException("INVALID_EMAIL: Enter the email address of the person you want to invite.");

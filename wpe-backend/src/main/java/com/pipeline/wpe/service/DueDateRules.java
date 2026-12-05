@@ -8,7 +8,7 @@ import java.time.ZoneId;
 import java.util.Objects;
 
 /**
- * G21 & G2: quy tắc hạn chót của task (so theo ngày, giờ Việt Nam).
+ * Quy tắc hạn chót của task (so theo ngày, giờ Việt Nam).
  */
 public final class DueDateRules {
 

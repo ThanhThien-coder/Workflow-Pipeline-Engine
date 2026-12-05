@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping({"/api/v1", "/api"})
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @Tag(name = "10.3 Template Studio", description = "Quản trị Quy trình Mẫu Hệ thống và Thẩm định Đồ thị Kahn 2 tầng (Dev B)")
 public class PipelineTemplateController {

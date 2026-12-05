@@ -16,12 +16,12 @@ import java.util.concurrent.CopyOnWriteArraySet;
  * Đẩy trực tiếp các sự kiện thay đổi trạng thái, mở khóa downstream task và chuông thông báo
  * xuống trình duyệt của người dùng mà không cần reload trang.
  *
- * <p><b>Nhiều tab (C2):</b> mỗi user giữ một tập emitter, mỗi tab một emitter. {@link #sendToUser} gửi tới mọi tab.
+ * <p><b>Nhiều tab:</b> mỗi user giữ một tập emitter, mỗi tab một emitter. {@link #sendToUser} gửi tới mọi tab.
  * Tab đóng, timeout hay lỗi thì chỉ gỡ đúng emitter của tab đó. Tập emitter dùng {@link CopyOnWriteArraySet}:
  * duyệt để gửi (thường xuyên) không cần khóa và không bị {@code ConcurrentModificationException} khi một tab
  * đóng giữa chừng; thêm/gỡ (hiếm) thì chép lại tập, chấp nhận được vì mỗi user chỉ có vài tab.
  *
- * <p><b>Heartbeat (C2):</b> cứ 25 giây gửi sự kiện {@code PING} tới mọi emitter, để proxy/trình duyệt không cắt
+ * <p><b>Heartbeat:</b> cứ 25 giây gửi sự kiện {@code PING} tới mọi emitter, để proxy/trình duyệt không cắt
  * kết nối im lặng và để server phát hiện emitter chết (gửi lỗi thì gỡ).
  *
  * <p>Map emitter nằm trong RAM của từng instance: chạy nhiều instance backend thì user nối vào instance A sẽ không

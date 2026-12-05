@@ -5,7 +5,7 @@ import com.pipeline.wpe.entity.NotificationEntity;
 import java.time.Instant;
 
 /**
- * Thông báo gửi ra ngoài (payload SSE {@code NOTIFICATION_RECEIVED}, sau này là API chuông của C3).
+ * Thông báo gửi ra ngoài (payload SSE {@code NOTIFICATION_RECEIVED} và API danh sách thông báo).
  * Không đưa thẳng {@link NotificationEntity} ra ngoài (GEMINI.md mục 6). {@code id} dạng chuỗi như các id khác FE nhận.
  */
 public record NotificationResponse(

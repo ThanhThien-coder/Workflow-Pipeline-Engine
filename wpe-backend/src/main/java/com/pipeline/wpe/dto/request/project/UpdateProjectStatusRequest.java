@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.project;
+package com.pipeline.wpe.dto.request.project;
 
 import jakarta.validation.constraints.NotBlank;
 

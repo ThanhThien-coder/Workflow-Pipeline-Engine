@@ -20,7 +20,7 @@ public class ProjectActivityController {
     private final CurrentUserProvider currentUserProvider;
 
     @Operation(summary = "Lấy nhật ký hoạt động của dự án (sắp xếp mới nhất trước)")
-    @GetMapping({"/api/v1/projects/{id}/activity", "/api/projects/{id}/activity"})
+    @GetMapping("/api/v1/projects/{id}/activity")
     public ResponseEntity<List<ProjectActivityItemResponse>> getProjectActivity(
             @PathVariable("id") Long projectId,
             @RequestParam(name = "limit", defaultValue = "50") int limit

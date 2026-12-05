@@ -78,7 +78,7 @@ public class AiDiagnosticService {
         }
         Instant previousRequestedAt = project.getAiRequestedAt();
 
-        // 1. Giữ chỗ nguyên tử (B3). Postgres lưu tới micro giây: PHẢI cắt now về MICROS,
+        // 1. Giữ chỗ nguyên tử. Postgres lưu tới micro giây: PHẢI cắt now về MICROS,
         //    nếu không câu trả lại chỗ (so sánh bằng) sẽ không bao giờ khớp.
         Instant now = Instant.now().truncatedTo(ChronoUnit.MICROS);
         int claimed = projectRepository.claimAiDiagnosis(projectId, now, now.minusSeconds(cooldownSeconds));
@@ -95,7 +95,7 @@ public class AiDiagnosticService {
             List<NodeEntity> nodes = nodeRepository.findByProjectId(projectId);
             List<ProjectFeedbackEntity> openFeedbacks = feedbackRepository.findByProjectIdAndStatus(projectId, FeedbackStatus.OPEN);
 
-            // 3. Gọi dịch vụ AI NGOÀI transaction (B2)
+            // 3. Gọi dịch vụ AI NGOÀI transaction để không giữ kết nối DB trong lúc chờ AI
             Map<String, Object> newAnalysis = aiServiceClient.requestDiagnosis(project, nodes, openFeedbacks);
 
             // 4. Chỉ ghi cột latest_ai_analysis (không ghi đè cột khác, không đổi updated_at)

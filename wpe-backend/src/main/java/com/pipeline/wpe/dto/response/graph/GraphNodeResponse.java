@@ -18,16 +18,16 @@ public record GraphNodeResponse(
     Integer estimatedHours,
     Long version,
     Map<String, Object> uiMetadata,
-    // T6: chủ dự án đã mở khóa sớm (null nếu chưa)
+    // Chủ dự án đã mở khóa sớm (null nếu chưa)
     String forceUnlockedBy,
     Instant forceUnlockedAt,
-    // G21: ngày tạo task, hạn chót không được sớm hơn ngày này
+    // Ngày tạo task, hạn chót không được sớm hơn ngày này
     Instant createdAt,
-    // TASK_51: thời điểm hoàn thành task (khi sang DONE)
+    // Thời điểm hoàn thành task (khi sang DONE)
     Instant completedAt,
-    // TASK_68: task đã quá hạn (khớp KanbanTaskResponse.isOverdue)
+    // Task đã quá hạn (khớp KanbanTaskResponse.isOverdue)
     boolean isOverdue,
-    // S04: lúc task Done được mở lại (null nếu chưa)
+    // Lúc task Done được mở lại (null nếu chưa)
     Instant reopenedAt
 ) {
     public GraphNodeResponse(

@@ -171,11 +171,8 @@ class SecurityRulesTest {
 
     private static boolean isPublic(String path) {
         return path.startsWith("/api/v1/auth/") || path.equals("/api/v1/auth")
-            || path.startsWith("/api/auth/") || path.equals("/api/auth")
             || path.startsWith("/api/v1/guest/") || path.equals("/api/v1/guest")
-            || path.startsWith("/api/guest/") || path.equals("/api/guest")
             || path.startsWith("/api/v1/health")
-            || path.startsWith("/api/health")
             || path.startsWith("/swagger-ui")
             || path.startsWith("/v3/api-docs")
             || path.equals("/error");

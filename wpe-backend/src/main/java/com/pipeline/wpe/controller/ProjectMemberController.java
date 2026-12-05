@@ -24,7 +24,7 @@ public class ProjectMemberController {
     private final CurrentUserProvider currentUserProvider;
 
     @Operation(summary = "Lấy danh sách thành viên của dự án")
-    @GetMapping({"/api/v1/projects/{projectId}/members", "/api/projects/{projectId}/members"})
+    @GetMapping("/api/v1/projects/{projectId}/members")
     public ResponseEntity<List<ProjectMemberResponse>> getMembers(@PathVariable Long projectId) {
         Long currentUserId = currentUserProvider.requireCurrentUserId();
         List<ProjectMemberResponse> members = projectMemberService.getMembers(projectId, currentUserId);
@@ -32,7 +32,7 @@ public class ProjectMemberController {
     }
 
     @Operation(summary = "Lấy lịch sử thành viên của dự án")
-    @GetMapping({"/api/v1/projects/{projectId}/members/history", "/api/projects/{projectId}/members/history"})
+    @GetMapping("/api/v1/projects/{projectId}/members/history")
     public ResponseEntity<List<ProjectMemberHistoryResponse>> getMemberHistory(@PathVariable Long projectId) {
         Long currentUserId = currentUserProvider.requireCurrentUserId();
         List<ProjectMemberHistoryResponse> history = projectMemberService.getMemberHistory(projectId, currentUserId);
@@ -40,7 +40,7 @@ public class ProjectMemberController {
     }
 
     @Operation(summary = "Cập nhật vai trò thành viên hoặc chuyển quyền sở hữu")
-    @PatchMapping({"/api/v1/projects/{projectId}/members/{userId}", "/api/projects/{projectId}/members/{userId}"})
+    @PatchMapping("/api/v1/projects/{projectId}/members/{userId}")
     public ResponseEntity<ProjectMemberResponse> updateMemberRole(
             @PathVariable Long projectId,
             @PathVariable Long userId,
@@ -52,7 +52,7 @@ public class ProjectMemberController {
     }
 
     @Operation(summary = "Xóa mềm thành viên khỏi dự án và gỡ phân công các task chưa hoàn thành")
-    @DeleteMapping({"/api/v1/projects/{projectId}/members/{userId}", "/api/projects/{projectId}/members/{userId}"})
+    @DeleteMapping("/api/v1/projects/{projectId}/members/{userId}")
     public ResponseEntity<RemoveMemberResponse> removeMember(
             @PathVariable Long projectId,
             @PathVariable Long userId

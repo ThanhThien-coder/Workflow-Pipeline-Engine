@@ -81,7 +81,7 @@ public class WorkflowEventConsumer {
     }
 
     // Sự kiện lời mời (InvitationCreatedEvent, InvitationAcceptedEvent) do InvitationEventConsumer xử lý,
-    // trên queue riêng wpe.invitation.queue (C2).
+    // trên queue riêng wpe.invitation.queue.
 
     /**
      * 3. Hứng sự kiện chẩn đoán AI chạy nền.

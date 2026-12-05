@@ -276,7 +276,7 @@ class UserProfileControllerTest {
         when(currentUserProvider.requireCurrentUserId()).thenReturn(10L);
         when(userProfileService.getMyProfile(10L)).thenReturn(mockProfile());
 
-        mockMvc.perform(get("/api/users/me/profile"))
+        mockMvc.perform(get("/api/v1/users/me/profile"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.userId").value("10"));
     }

@@ -19,12 +19,12 @@ public record KanbanTaskResponse(
     Long version,
     Map<String, Object> uiMetadata,
     List<NodeArtifactResponse> artifacts,
-    // T6: chủ dự án đã mở khóa sớm (null nếu chưa)
+    // Chủ dự án đã mở khóa sớm (null nếu chưa)
     String forceUnlockedBy,
     Instant forceUnlockedAt,
-    // G21: ngày tạo task, hạn chót không được sớm hơn ngày này
+    // Ngày tạo task, hạn chót không được sớm hơn ngày này
     Instant createdAt,
-    // S04: lúc task Done được mở lại (null nếu chưa)
+    // Lúc task Done được mở lại (null nếu chưa)
     Instant reopenedAt
 ) {
     public KanbanTaskResponse(

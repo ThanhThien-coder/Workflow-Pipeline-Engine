@@ -2,7 +2,7 @@ package com.pipeline.wpe.dto.response.node;
 
 import java.util.List;
 
-/** S04: ảnh hưởng của việc mở lại một task Done lên các task con trực tiếp. */
+/** Ảnh hưởng của việc mở lại một task Done lên các task con trực tiếp. */
 public record ReopenImpactResponse(
     String taskCode,
     List<Child> children

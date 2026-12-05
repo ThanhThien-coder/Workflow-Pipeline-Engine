@@ -344,7 +344,7 @@ public class WorkflowGraphService {
         ProjectEntity project = authorizationService.verifyProjectOwnerOrManager(projectId, currentUserId);
         ensureNotArchived(project);
 
-        // Mọi task phải thuộc một phase: task không phase không hiện trên đồ thị nhưng vẫn bị đếm ở Overview (S05)
+        // Mọi task phải thuộc một phase: task không phase không hiện trên đồ thị nhưng vẫn bị đếm ở Overview
         if (request.phaseId() == null) {
             throw new BadRequestException("PHASE_REQUIRED", "A task must belong to a phase.");
         }
@@ -763,7 +763,7 @@ public class WorkflowGraphService {
                 ? parents.stream().anyMatch(p -> p.getStatus() == NodeStatus.DONE)
                 : parents.stream().allMatch(p -> p.getStatus() == NodeStatus.DONE));
 
-        // Task chủ dự án đã mở khóa sớm thì giữ TODO dù điều kiện chưa thỏa (T6)
+        // Task chủ dự án đã mở khóa sớm thì giữ TODO dù điều kiện chưa thỏa
         if (child.getStatus() == NodeStatus.TODO && !satisfied && child.getForceUnlockedAt() == null) {
             child.setStatus(NodeStatus.LOCKED);
             nodeRepository.save(child);

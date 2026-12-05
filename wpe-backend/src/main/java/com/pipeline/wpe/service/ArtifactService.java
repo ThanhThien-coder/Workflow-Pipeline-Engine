@@ -4,9 +4,9 @@ import com.pipeline.wpe.common.enums.ArtifactType;
 import com.pipeline.wpe.common.enums.ProjectRole;
 import com.pipeline.wpe.common.enums.ProjectStatus;
 import com.pipeline.wpe.common.enums.SystemRole;
-import com.pipeline.wpe.dto.artifact.ArtifactResponse;
-import com.pipeline.wpe.dto.artifact.CreateArtifactRequest;
-import com.pipeline.wpe.dto.artifact.UpdateArtifactRequest;
+import com.pipeline.wpe.dto.response.artifact.ArtifactResponse;
+import com.pipeline.wpe.dto.request.artifact.CreateArtifactRequest;
+import com.pipeline.wpe.dto.request.artifact.UpdateArtifactRequest;
 import com.pipeline.wpe.entity.ArtifactEntity;
 import com.pipeline.wpe.entity.ProjectEntity;
 import com.pipeline.wpe.entity.ProjectMemberEntity;
@@ -41,7 +41,7 @@ public class ArtifactService {
      */
     @Transactional(readOnly = true)
     public List<ArtifactResponse> getProjectArtifacts(Long projectId, Long nodeId, Boolean inRepoOnly, Long currentUserId) {
-        // C4: luôn kiểm thành viên; không có người gọi thì chặn (không còn "null thì bỏ qua kiểm").
+        // Luôn kiểm thành viên; không có người gọi thì chặn.
         if (currentUserId == null) {
             throw new ForbiddenException("ACCESS_DENIED", "Please sign in to view the artifact repository.");
         }
@@ -71,7 +71,7 @@ public class ArtifactService {
         String name = req.name().trim();
         String url = req.url().trim();
 
-        // G17: trùng hoàn toàn (cùng dự án, tên, link) ở cùng chỗ (cùng trong kho, hoặc cùng task) thì trả bản có sẵn.
+        // Trùng hoàn toàn (cùng dự án, tên, link) ở cùng chỗ (cùng trong kho, hoặc cùng task) thì trả bản có sẵn.
         // Cùng link mà khác tên vẫn thêm bình thường.
         java.util.Optional<ArtifactEntity> identical = artifactRepository.findByProjectIdAndNameAndUrl(projectId, name, url).stream()
                 .filter(a -> isInRepo
@@ -108,7 +108,7 @@ public class ArtifactService {
     public void deleteArtifact(Long projectId, Long artifactId, Long currentUserId) {
         ArtifactEntity artifact = findArtifactInProject(projectId, artifactId);
 
-        // C4: không còn "currentUserId == null thì bỏ qua kiểm quyền".
+        // Không có người gọi thì chặn, không bỏ qua bước kiểm quyền.
         if (currentUserId == null) {
             throw new ForbiddenException("ACCESS_DENIED", "You don't have permission to delete this artifact.");
         }
@@ -217,7 +217,7 @@ public class ArtifactService {
     }
 
     /**
-     * C4: người được ghi vào kho tài nguyên (thêm link, bật/tắt kho chung).
+     * Người được ghi vào kho tài nguyên (thêm link, bật/tắt kho chung).
      * Phải là thành viên (verifyProjectMemberOrOwner: 404 dự án không có, 403 không phải thành viên),
      * và là Chủ dự án hoặc có vai trò OWNER / MANAGER / COLLABORATOR trong {@code project_member}. VIEWER chỉ xem → 403.
      * Vai trò lấy từ DB, không tin thông tin vai trò client gửi lên.
@@ -251,7 +251,7 @@ public class ArtifactService {
     }
 
     /**
-     * C4: type gửi lên là chuỗi. Rỗng/không gửi → nhận diện theo URL; đúng tên loại (không phân biệt hoa thường) → loại đó;
+     * Type gửi lên là chuỗi. Rỗng/không gửi → nhận diện theo URL; đúng tên loại (không phân biệt hoa thường) → loại đó;
      * giá trị lạ → OTHER_LINK.
      */
     /** Loại artifact: dùng loại gửi lên nếu có (sai tên → OTHER_LINK), không có thì nhận theo link. Dùng chung cho nộp minh chứng ở task. */

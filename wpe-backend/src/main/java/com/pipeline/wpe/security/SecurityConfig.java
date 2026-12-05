@@ -18,7 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity // để A6 dùng @PreAuthorize
+@EnableMethodSecurity // bật @PreAuthorize (AdminController dùng hasRole('ADMIN'))
 public class SecurityConfig {
 
     private final JsonAuthenticationEntryPoint authenticationEntryPoint;
@@ -71,13 +71,11 @@ public class SecurityConfig {
                 "/v3/api-docs.yaml"
             ).permitAll()
             // Công khai Auth API
-            .requestMatchers("/api/v1/auth/**", "/api/auth/**").permitAll()
+            .requestMatchers("/api/v1/auth/**").permitAll()
             // Công khai Guest Link & Health check
             .requestMatchers(
                 "/api/v1/guest/**",
-                "/api/guest/**",
                 "/api/v1/health",
-                "/api/health",
                 "/error"
             ).permitAll()
             // Công khai ảnh đại diện

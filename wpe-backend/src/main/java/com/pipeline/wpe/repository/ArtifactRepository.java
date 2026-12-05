@@ -11,7 +11,7 @@ import java.util.List;
 public interface ArtifactRepository extends JpaRepository<ArtifactEntity, Long> {
     List<ArtifactEntity> findByProjectId(Long projectId);
     List<ArtifactEntity> findByNodeId(Long nodeId);
-    /** S03: lấy artifact của cả danh sách task bằng 1 query (tránh N+1). */
+    /** Lấy artifact của cả danh sách task bằng 1 query (tránh N+1). */
     List<ArtifactEntity> findByNodeIdIn(Collection<Long> nodeIds);
     List<ArtifactEntity> findByProjectIdAndIsPublicForGuestTrue(Long projectId);
     List<ArtifactEntity> findByProjectIdAndIsInRepositoryTrue(Long projectId);
@@ -20,7 +20,7 @@ public interface ArtifactRepository extends JpaRepository<ArtifactEntity, Long> 
     List<ArtifactEntity> findByProjectIdOrderByCreatedAtDesc(Long projectId);
     long countByUploadedBy(Long uploadedBy);
 
-    /** G17: tìm bản "trùng hoàn toàn" (cùng dự án, cùng tên, cùng link) để không thêm dòng lặp. */
+    /** Tìm bản "trùng hoàn toàn" (cùng dự án, cùng tên, cùng link) để không thêm dòng lặp. */
     List<ArtifactEntity> findByProjectIdAndNameAndUrl(Long projectId, String name, String url);
 
     List<ArtifactEntity> findByProjectIdIn(Collection<Long> projectIds);

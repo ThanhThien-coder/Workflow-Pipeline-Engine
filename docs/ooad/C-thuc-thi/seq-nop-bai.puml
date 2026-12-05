@@ -1,7 +1,7 @@
 ' Nguồn: wpe-frontend/src/components/kanban/SubmitArtifactModal.tsx, components/workflow/MindmapDrawer.tsx, hooks/usePhaseKanban.ts,
 '        services/impl/HttpWorkflowService.ts;
 '        wpe-backend/.../controller/NodeController.java, service/engine/StateMachineService.java (submitTaskArtifact, afterCommit),
-'        dto/artifact/ArtifactUrlValidator.java (C4), service/event/WorkflowEventPublisher.java, service/event/WorkflowEventConsumer.java
+'        common/validation/ArtifactUrlValidator.java (C4), service/event/WorkflowEventPublisher.java, service/event/WorkflowEventConsumer.java
 '        (handleNotification), service/event/SseEmitterService.java
 ' Sequence "Nộp bài kèm minh chứng" (C8). Ví dụ seed: sarah (người phụ trách) nộp WPE-002 kèm link PR; alex (Owner) nhận thông báo.
 ' Số dòng của từng message: xem nhat-quan.md mục 2. Sơ đồ communication tương ứng: comm-nop-bai.puml.

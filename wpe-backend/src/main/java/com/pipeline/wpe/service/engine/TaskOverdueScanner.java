@@ -23,7 +23,7 @@ import java.util.Set;
 
 /**
  * Tác vụ định kỳ quét các công việc chưa xong (khác DONE) đã quá hạn due_date
- * để đánh dấu is_overdue = true và báo cho người làm và chủ dự án (G21).
+ * để đánh dấu is_overdue = true và báo cho người làm và chủ dự án.
  * Mỗi task chỉ báo một lần: lần quét sau bỏ qua task đã có is_overdue = true.
  */
 @Slf4j

@@ -1,5 +1,6 @@
 package com.pipeline.wpe.controller;
 
+import com.pipeline.wpe.dto.response.notification.MarkAllReadResponse;
 import com.pipeline.wpe.dto.response.notification.NotificationResponse;
 import com.pipeline.wpe.dto.response.notification.UnreadCountResponse;
 import com.pipeline.wpe.security.CurrentUserProvider;
@@ -11,10 +12,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
-@RequestMapping({"/api/v1/notifications", "/api/notifications"})
+@RequestMapping("/api/v1/notifications")
 @RequiredArgsConstructor
 @Tag(name = "Notifications", description = "Quản lý thông báo của người dùng hiện tại")
 public class NotificationController {
@@ -48,12 +48,9 @@ public class NotificationController {
 
     @Operation(summary = "Đánh dấu đã đọc tất cả thông báo của người dùng hiện tại")
     @RequestMapping(value = "/read-all", method = {RequestMethod.PATCH, RequestMethod.POST})
-    public ResponseEntity<Map<String, Object>> markAllAsRead() {
+    public ResponseEntity<MarkAllReadResponse> markAllAsRead() {
         Long userId = currentUserProvider.requireCurrentUserId();
         int updatedCount = notificationService.markAllAsRead(userId);
-        return ResponseEntity.ok(Map.of(
-                "success", true,
-                "updatedCount", updatedCount
-        ));
+        return ResponseEntity.ok(new MarkAllReadResponse(true, updatedCount));
     }
 }

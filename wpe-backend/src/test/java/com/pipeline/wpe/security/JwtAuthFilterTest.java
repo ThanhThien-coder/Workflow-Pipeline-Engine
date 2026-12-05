@@ -163,14 +163,13 @@ class JwtAuthFilterTest {
     }
 
     @Test
-    @DisplayName("GET /api/realtime/subscribe?access_token=... (đường cũ) -> có authentication")
-    void validQueryToken_legacySubscribe_authenticates() throws Exception {
+    @DisplayName("GET /api/realtime/subscribe?access_token=... (đường cũ đã bỏ) -> KHÔNG có authentication")
+    void validQueryToken_removedLegacySubscribe_ignored() throws Exception {
         String token = jwtService.generateAccessToken(alex);
 
         Authentication auth = runRequest("GET", "/api/realtime/subscribe", null, token);
 
-        assertThat(auth).isNotNull();
-        assertThat(auth.getPrincipal()).isEqualTo(2L);
+        assertThat(auth).isNull();
     }
 
     @Test

@@ -14,18 +14,15 @@ import org.springframework.stereotype.Component;
 import java.util.Objects;
 
 /**
- * Consumer của queue lời mời {@code wpe.invitation.queue} (C2).
- *
- * <p>Trước C2, lời mời gửi routing key {@code wpe.notification.invitation_*}, rơi vào queue thông báo và bị đọc nhầm
- * thành {@code NotificationEvent} rỗng (log "Recipient=null, Title=null"), còn 2 hàm xử lý lời mời không có
- * {@code @RabbitListener} nên không bao giờ chạy: người được mời không nhận realtime.
+ * Consumer của queue lời mời {@code wpe.invitation.queue}. Lời mời có queue riêng, không đi chung queue thông báo,
+ * vì payload khác kiểu {@code NotificationEvent}.
  *
  * <p>Một queue chở 2 kiểu sự kiện nên dùng {@code @RabbitListener} ở mức lớp và {@code @RabbitHandler} cho từng hàm:
  * Spring đọc kiểu từ header {@code __TypeId__} rồi chọn đúng hàm. Gắn {@code @RabbitListener} riêng cho từng hàm trên
  * cùng một queue thì 2 consumer giành message của nhau, lời mời mới có thể rơi vào hàm "đã chấp nhận".
  *
  * <p>Consumer này <b>không lưu thông báo</b>: {@code ProjectInvitationService} đã lưu trong cùng transaction tạo lời mời,
- * và sự kiện chỉ được gửi sau commit (C1), nên ở đây đọc lại được bản ghi đó để đẩy SSE đúng 1 lần.
+ * và sự kiện chỉ được gửi sau commit, nên ở đây đọc lại được bản ghi đó để đẩy SSE đúng 1 lần.
  */
 @Slf4j
 @Component

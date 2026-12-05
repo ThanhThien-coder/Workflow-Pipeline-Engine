@@ -5,7 +5,7 @@ import com.pipeline.wpe.common.enums.JoinPolicy;
 import com.pipeline.wpe.common.enums.NodeStatus;
 import com.pipeline.wpe.common.enums.ProjectRole;
 import com.pipeline.wpe.common.enums.ProjectStatus;
-import com.pipeline.wpe.dto.artifact.ArtifactUrlValidator;
+import com.pipeline.wpe.common.validation.ArtifactUrlValidator;
 import com.pipeline.wpe.dto.event.NotificationEvent;
 import com.pipeline.wpe.dto.event.TaskCompletedEvent;
 import com.pipeline.wpe.dto.request.node.ReopenTaskRequest;
@@ -61,7 +61,7 @@ public class StateMachineService {
 
     /**
      * Lấy danh sách My Tasks cho bảng Kanban cá nhân hóa.
-     * Gồm cả task LOCKED (G15: My Tasks có cột "Đang khóa"), kèm danh sách artifacts của từng task.
+     * Gồm cả task LOCKED (My Tasks có cột "Đang khóa"), kèm danh sách artifacts của từng task.
      */
     @Transactional(readOnly = true)
     public List<KanbanTaskResponse> getMyTasks(Long projectId, Long userId) {
@@ -84,7 +84,7 @@ public class StateMachineService {
     }
 
     /**
-     * G18: hàng chờ duyệt của dự án: mọi task đang REVIEW (của mọi người), sắp theo id.
+     * Hàng chờ duyệt của dự án: mọi task đang REVIEW (của mọi người), sắp theo id.
      * Kiểm quyền chủ dự án / quản lý ở controller.
      */
     @Transactional(readOnly = true)
@@ -107,7 +107,7 @@ public class StateMachineService {
         return ids;
     }
 
-    /** S03: lấy artifact của cả danh sách task 1 lần (findByNodeIdIn), nhóm theo nodeId, giữ thứ tự task. */
+    /** Lấy artifact của cả danh sách task 1 lần (findByNodeIdIn), nhóm theo nodeId, giữ thứ tự task. */
     private List<KanbanTaskResponse> toKanbanTasksWithArtifacts(List<NodeEntity> nodes) {
         if (nodes.isEmpty()) {
             return List.of();
@@ -277,7 +277,7 @@ public class StateMachineService {
         );
 
         // Bắn tín hiệu real-time cập nhật trạng thái tới tất cả các bên (sau commit)
-        // Người làm + mọi người duyệt (chủ dự án, quản lý; G18) trừ chính người thao tác
+        // Người làm + mọi người duyệt (chủ dự án, quản lý) trừ chính người thao tác
         Long assigneeId = saved.getAssignedUserId();
         List<Long> reviewers = reviewerIds(project);
         afterCommit(() -> {
@@ -293,7 +293,7 @@ public class StateMachineService {
     }
 
     /**
-     * S04: xem trước ảnh hưởng của việc mở lại task Done lên các task con trực tiếp. Chỉ Owner hoặc Manager.
+     * Xem trước ảnh hưởng của việc mở lại task Done lên các task con trực tiếp. Chỉ Owner hoặc Manager.
      */
     @Transactional(readOnly = true)
     public ReopenImpactResponse reopenImpact(Long taskId, Long currentUserId) {
@@ -313,7 +313,7 @@ public class StateMachineService {
     }
 
     /**
-     * S04: mở lại task đã DONE (Owner hoặc Manager, bắt buộc lý do): DONE -> IN_PROGRESS, giữ nguyên người làm cũ.
+     * Mở lại task đã DONE (Owner hoặc Manager, bắt buộc lý do): DONE -> IN_PROGRESS, giữ nguyên người làm cũ.
      * Task con đang TODO mà không còn đủ điều kiện mở khóa thì khóa lại (LOCKED); task con đã bắt đầu giữ nguyên.
      * Artifact cũ giữ nguyên (không xóa, không đổi isInRepository).
      */
@@ -487,18 +487,18 @@ public class StateMachineService {
         String artifactTitle = (request.artifact() != null && request.artifact().title() != null)
             ? request.artifact().title()
             : (request.title() != null ? request.title() : request.note());
-        // C4: khách thấy minh chứng hay không do người nộp chọn; không gửi thì mặc định công khai (như trước).
+        // Khách thấy minh chứng hay không do người nộp chọn; không gửi thì mặc định công khai.
         boolean isPublicForGuest = request.artifact() == null || request.artifact().isPublicForGuest() == null
             || request.artifact().isPublicForGuest();
         boolean hasArtifact = artifactUrl != null && !artifactUrl.isBlank();
 
-        // C4: kiểm link trước khi đổi trạng thái, để link sai (javascript:, thiếu host...) không làm task sang REVIEW.
+        // Kiểm link trước khi đổi trạng thái, để link sai (javascript:, thiếu host...) không làm task sang REVIEW.
         // NodeController không có @Valid cho request này nên kiểm ở đây; lỗi → 400 BAD_REQUEST.
         if (hasArtifact && !ArtifactUrlValidator.isValid(artifactUrl)) {
             throw new IllegalArgumentException(
                 "The artifact link must be a valid http:// or https:// URL (with a domain), up to 500 characters.");
         }
-        // G36: tên minh chứng lưu vào artifacts.name (tối đa 200). Trước đây tên dài làm lỗi lúc lưu DB.
+        // Tên minh chứng lưu vào artifacts.name (tối đa 200): kiểm trước để không lỗi lúc lưu DB.
         if (hasArtifact && artifactTitle != null && artifactTitle.trim().length() > 200) {
             throw new IllegalArgumentException("The deliverable name can't exceed 200 characters.");
         }
@@ -519,7 +519,7 @@ public class StateMachineService {
                 : "Artifact " + node.getCode();
             String url = artifactUrl.trim();
 
-            // G17: minh chứng vào kho Artifacts. Trùng hoàn toàn (cùng dự án, tên, link) thì không thêm dòng lặp:
+            // Minh chứng vào kho Artifacts. Trùng hoàn toàn (cùng dự án, tên, link) thì không thêm dòng lặp:
             // - task này đã có đúng bản đó: dùng lại;
             // - bản trùng nằm chỗ khác trong kho: vẫn gắn cho task nhưng không đưa thêm vào kho.
             List<ArtifactEntity> identical = artifactRepository.findByProjectIdAndNameAndUrl(node.getProjectId(), artifactName, url);
@@ -582,7 +582,7 @@ public class StateMachineService {
             savedNode.getProjectId(), "ARTIFACTS", "ARTIFACT_ADDED", currentUserId, savedNode.getPhaseId(), savedNode.getId());
 
         // Bắn SSE real-time cho Owner (sau commit)
-        // G18: cả quản lý cũng duyệt được nên cũng nhận tín hiệu (cập nhật số "Chờ duyệt")
+        // Cả quản lý cũng duyệt được nên cũng nhận tín hiệu (cập nhật số "Chờ duyệt")
         List<Long> reviewers = reviewerIds(project);
         afterCommit(() -> reviewers.forEach(id -> sseEmitterService.sendToUser(id, "TASK_SUBMITTED", taskResponse)));
 

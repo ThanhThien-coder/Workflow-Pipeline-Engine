@@ -15,7 +15,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  * Service phụ trách phát hành sự kiện (Event Producer) lên RabbitMQ.
  * Tách biệt hoàn toàn việc xử lý HTTP Controller khỏi các tác vụ tính toán nặng.
  *
- * <p><b>Gửi sau commit (C1):</b> nếu hàm publish được gọi bên trong một transaction đang mở,
+ * <p><b>Gửi sau commit:</b> nếu hàm publish được gọi bên trong một transaction đang mở,
  * sự kiện chỉ được gửi lên RabbitMQ <i>sau khi transaction commit</i>
  * ({@link TransactionSynchronization#afterCompletion(int)} với {@code STATUS_COMMITTED}).
  * Transaction rollback thì sự kiện không được gửi.

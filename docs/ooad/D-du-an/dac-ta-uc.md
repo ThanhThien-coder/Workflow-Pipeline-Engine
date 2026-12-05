@@ -124,7 +124,7 @@ Tài liệu đặc tả chi tiết 3 Use Case trọng tâm của Phân hệ Mả
 - **Mã use case**: UC21 (Khớp ma trận phân quyền RBAC `docs/specs/system-overview.md` mục 4 và Cụm 9 On-Demand AI Diagnosis)
 - **Tên use case**: Chạy chẩn đoán AI
 - **Actor chính**: Thành viên dự án (Chủ dự án, Quản lý, Cộng sự, Người xem)
-- **Actor phụ**: Dịch vụ AI (qua `AiServiceClient`: `AiServiceClientImpl` chạy heuristic mock nội bộ mặc định khi `app.ai.mode=mock`, hoặc `HttpAiServiceClient` gửi `AiDiagnosisRequest` sang Python microservice khi `app.ai.mode=http`, tự động fallback về mock nếu lỗi)
+- **Actor phụ**: Dịch vụ AI (qua `AiServiceClient`: `MockAiServiceClient` chạy heuristic mock nội bộ mặc định khi `app.ai.mode=mock`, hoặc `HttpAiServiceClient` gửi `AiDiagnosisRequest` sang Python microservice khi `app.ai.mode=http`, tự động fallback về mock nếu lỗi)
 - **Mô tả ngắn**: Thành viên dự án chủ động bấm nút "AI Diagnosis" trên màn hình Tổng quan để kích hoạt phân tích cấu trúc đồ thị quy trình DAG, tính toán đường găng CPM (Critical Path Method), phát hiện điểm nghẽn, bẫy tiến độ và đề xuất giải pháp khắc phục. Kết quả phân tích được lưu đệm vào CSDL phục vụ truy vấn tức thì.
 - **Tiền điều kiện**:
   1. Người dùng đã đăng nhập và là thành viên chính thức hoặc Chủ sở hữu của dự án.
@@ -140,7 +140,7 @@ Tài liệu đặc tả chi tiết 3 Use Case trọng tâm của Phân hệ Mả
   4. Hệ thống kiểm tra quyền hạn của người dùng (xác thực là `OWNER`, `MANAGER`, `COLLABORATOR` hoặc `VIEWER` của dự án qua `verifyProjectMemberOrOwner`).
   5. Hệ thống kiểm tra thời gian giãn cách Cooldown: lấy mốc thời gian `analyzedAt` trong bản ghi phân tích trước đó; kiểm tra khoảng cách thời gian đã đủ 180 giây (3 phút) kể từ lần phân tích gần nhất hay chưa.
   6. Hệ thống thu thập toàn bộ dữ liệu ngữ cảnh của dự án: danh sách tác vụ (`NODE`), cấu trúc cạnh phụ thuộc (`NODE_DEPENDENCY`), và các góp ý chưa giải quyết (`PROJECT_FEEDBACK` có `status = 'OPEN'`).
-  7. Hệ thống chuyển tiếp dữ liệu ngữ cảnh tới `AiServiceClient` (khi `app.ai.mode=mock` dùng `AiServiceClientImpl` tính toán heuristic nội bộ; khi `app.ai.mode=http` dùng `HttpAiServiceClient` gửi payload `AiDiagnosisRequest` sang microservice Python, tự động chuyển về fallback mock nếu gặp sự cố) để tính toán đường găng CPM, phân tích điểm nghẽn, phát hiện bẫy tiến độ và sinh các khuyến nghị hành động tối ưu.
+  7. Hệ thống chuyển tiếp dữ liệu ngữ cảnh tới `AiServiceClient` (khi `app.ai.mode=mock` dùng `MockAiServiceClient` tính toán heuristic nội bộ; khi `app.ai.mode=http` dùng `HttpAiServiceClient` gửi payload `AiDiagnosisRequest` sang microservice Python, tự động chuyển về fallback mock nếu gặp sự cố) để tính toán đường găng CPM, phân tích điểm nghẽn, phát hiện bẫy tiến độ và sinh các khuyến nghị hành động tối ưu.
   8. Hệ thống ghi đè kết quả phân tích JSON mới vào cột `latest_ai_analysis` của `ProjectEntity` và lưu xuống cơ sở dữ liệu qua `ProjectRepository`.
   9. Hệ thống trả về kết quả phân tích kèm mã HTTP 200 OK và giao diện cập nhật hiển thị dữ liệu mới, đồng thời bắt đầu đếm ngược bộ đếm Cooldown 180 giây.
 - **Luồng thay thế**:
@@ -160,7 +160,7 @@ Tài liệu đặc tả chi tiết 3 Use Case trọng tâm của Phân hệ Mả
   - `wpe-backend/src/main/java/com/pipeline/wpe/controller/AiDiagnosticController.java`
   - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiDiagnosticService.java`
   - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiServiceClient.java`
-  - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiServiceClientImpl.java`
+  - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/MockAiServiceClient.java`
   - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/HttpAiServiceClient.java`
   - `wpe-backend/src/main/java/com/pipeline/wpe/service/ai/AiDiagnosisRequest.java`
   - `wpe-backend/src/main/java/com/pipeline/wpe/exception/CooldownActiveException.java`

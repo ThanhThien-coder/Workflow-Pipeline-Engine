@@ -21,14 +21,13 @@ import java.util.List;
 
 /**
  * Người thực hiện thao tác luôn lấy từ {@link CurrentUserProvider#requireCurrentUserId()} (token đăng nhập,
- * hoặc header X-Debug-User-Id ở chế độ dev). Không còn nhận {@code ?currentUserId=}: trước đây Cộng sự gửi
- * {@code ?currentUserId=<id Owner>} là tự duyệt được bài của mình (X1 bước 3, phần NodeController).
- * Có gửi token mà token sai → 401, không rơi về user 2. Lưu ý: khi bật chế độ dev
- * ({@code app.security.debug-user-id-enabled=true}), request KHÔNG gửi header nào vẫn được coi là
- * {@code default-debug-user-id} (2); phải tắt chế độ dev (X1) trước khi nộp hoặc deploy.
+ * hoặc header X-Debug-User-Id ở profile dev), không nhận id người thao tác qua tham số request để người dùng
+ * không mạo danh được người khác (ví dụ tự duyệt bài của mình). Có gửi token mà token sai → 401.
+ * Chỉ profile dev bật {@code app.security.debug-user-id-enabled}: khi đó request không gửi header nào được coi là
+ * {@code default-debug-user-id}. Production luôn tắt.
  */
 @RestController
-@RequestMapping({"/api/v1", "/api"})
+@RequestMapping("/api/v1")
 @RequiredArgsConstructor
 @Tag(name = "05. My Tasks Kanban & FSM", description = "Máy trạng thái FSM Kanban, Thực thi công việc cá nhân và Cổng nghiệm thu")
 public class NodeController {
@@ -112,7 +111,7 @@ public class NodeController {
 
     @GetMapping("/nodes/{taskId}/reopen-impact")
     @Operation(
-        summary = "S04 Xem trước ảnh hưởng khi mở lại task Done",
+        summary = "Xem trước ảnh hưởng khi mở lại task Done",
         description = "Chỉ Chủ dự án hoặc Quản lý (401 / 403). Trả danh sách task con trực tiếp, willRelock=true nếu con đang TODO sẽ bị khóa lại."
     )
     public ResponseEntity<ReopenImpactResponse> reopenImpact(@PathVariable Long taskId) {
@@ -122,7 +121,7 @@ public class NodeController {
 
     @PostMapping("/nodes/{taskId}/reopen")
     @Operation(
-        summary = "S04 Mở lại task đã Done (DONE -> IN_PROGRESS)",
+        summary = "Mở lại task đã Done (DONE -> IN_PROGRESS)",
         description = "Chỉ Chủ dự án hoặc Quản lý (403 ACCESS_DENIED). Body {reason, version}: reason rỗng 400; sai version 409 OPTIMISTIC_LOCK_CONFLICT; "
             + "task không DONE 409 TASK_NOT_DONE; dự án ARCHIVED 409 PROJECT_ARCHIVED. Task con TODO không còn đủ điều kiện được khóa lại."
     )

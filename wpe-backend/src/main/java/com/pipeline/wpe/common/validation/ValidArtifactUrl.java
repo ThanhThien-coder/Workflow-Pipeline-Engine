@@ -1,4 +1,4 @@
-package com.pipeline.wpe.dto.artifact;
+package com.pipeline.wpe.common.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -10,7 +10,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Link tài nguyên phải là http/https hợp lệ, có host, tối đa 500 ký tự (C4). Xem {@link ArtifactUrlValidator}.
+ * Link tài nguyên phải là http/https hợp lệ, có host, tối đa 500 ký tự. Xem {@link ArtifactUrlValidator}.
  */
 @Documented
 @Constraint(validatedBy = ArtifactUrlValidator.class)

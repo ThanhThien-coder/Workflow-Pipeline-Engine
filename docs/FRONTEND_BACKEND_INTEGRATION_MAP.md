@@ -163,12 +163,12 @@ Toàn bộ hệ thống lập tức chuyển sang vận hành trên dữ liệu 
 
 ## Cụm 1: Auth Gateway (Xác thực & Quản lý Phiên)
 
-### 1.1 Đăng ký tài khoản mới (`POST /api/auth/register`)
+### 1.1 Đăng ký tài khoản mới (`POST /api/v1/auth/register`)
 1. **Mục tiêu Nghiệp vụ**: Khởi tạo tài khoản mới cho người dùng với mật khẩu băm BCrypt, gán quyền hệ thống mặc định (`system_role = 'USER'`), khởi tạo phiên bảo mật `token_version = 0`.
 2. **Luồng Mã Nguồn**:
    - `src/components/auth/AuthView.tsx` -> `useWorkflowStore.auth.register` (`src/store/slices/authSlice.ts`) -> `container.workflowService.register(cmd)` -> `IWorkflowService.register(cmd: RegisterUserCommand): Promise<AuthResponseDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/auth/register`
+   - **Method & URL**: `POST /api/v1/auth/register`
    - **Headers**: `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -206,12 +206,12 @@ Toàn bộ hệ thống lập tức chuyển sang vận hành trên dữ liệu 
 
 ---
 
-### 1.2 Đăng nhập & Cấp phát JWT Rotation (`POST /api/auth/login`)
+### 1.2 Đăng nhập & Cấp phát JWT Rotation (`POST /api/v1/auth/login`)
 1. **Mục tiêu Nghiệp vụ**: Xác thực danh tính qua username/password, kiểm tra trạng thái khóa tài khoản, cấp phát cặp JWT Access Token và Refresh Token mới.
 2. **Luồng Mã Nguồn**:
    - `src/components/auth/AuthView.tsx` -> `useWorkflowStore.auth.login` (`src/store/slices/authSlice.ts`) -> `container.workflowService.login(credentials)` -> `IWorkflowService.login(credentials: AuthCredentialsDto): Promise<AuthResponseDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/auth/login`
+   - **Method & URL**: `POST /api/v1/auth/login`
    - **Headers**: `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -247,24 +247,24 @@ Toàn bộ hệ thống lập tức chuyển sang vận hành trên dữ liệu 
 
 ---
 
-### 1.3 Refresh Token & Đăng xuất thu hồi phiên (`POST /api/auth/refresh`, `POST /api/auth/logout`)
+### 1.3 Refresh Token & Đăng xuất thu hồi phiên (`POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`)
 1. **Mục tiêu Nghiệp vụ**: Cấp mới Access Token khi token cũ hết hạn (Token Rotation chống Replay Attack). Đăng xuất thu hồi phiên tức thời tại máy chủ.
 2. **Luồng Mã Nguồn**:
    - `HttpInterceptor` / `src/store/slices/authSlice.ts` (`logout`) -> `container.workflowService.logout()` -> `IWorkflowService.logout(): Promise<void>`.
 3. **Request DTO**:
-   - `POST /api/auth/refresh`: Body `{ "refreshToken": "example-refresh-token" }`.
-   - `POST /api/auth/logout`: Header `Authorization: Bearer <jwt>`, Body `{ "refreshToken": "rt_..." }`.
+   - `POST /api/v1/auth/refresh`: Body `{ "refreshToken": "example-refresh-token" }`.
+   - `POST /api/v1/auth/logout`: Header `Authorization: Bearer <jwt>`, Body `{ "refreshToken": "rt_..." }`.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `REFRESH_TOKEN`.
    - Khi Refresh: Tra cứu `token_hash`. Kiểm tra `revoked == FALSE` và chưa hết hạn. Đánh dấu token cũ `revoked = TRUE`, tạo token mới. Nếu phát hiện token đã bị thu hồi từ trước mà vẫn gửi lại -> lập tức thu hồi toàn bộ token của người dùng đó (Phát hiện tấn công).
    - Khi Logout: Đánh dấu `REFRESH_TOKEN.revoked = TRUE`.
 5. **Response DTO & UI Mutation**:
-   - `POST /api/auth/refresh`: `200 OK` trả về cặp token mới, cùng dạng với response login (`{ token, refreshToken, user }`). Refresh token cũ bị thu hồi ngay, FE phải thay bằng token mới.
-   - `POST /api/auth/logout`: `200 OK` `{ "success": true }`. Luôn 200 kể cả khi token không tồn tại hoặc thiếu body (idempotent).
+   - `POST /api/v1/auth/refresh`: `200 OK` trả về cặp token mới, cùng dạng với response login (`{ token, refreshToken, user }`). Refresh token cũ bị thu hồi ngay, FE phải thay bằng token mới.
+   - `POST /api/v1/auth/logout`: `200 OK` `{ "success": true }`. Luôn 200 kể cả khi token không tồn tại hoặc thiếu body (idempotent).
    - **UI Mutation**: Xóa sạch storage, reset toàn bộ Zustand Store về initial state, chuyển hướng về trang đăng nhập.
 
 ### 1.4 Chốt hợp đồng sau A3 (mã lỗi, thời hạn, filter)
-- **Đường dẫn**: mọi endpoint ở cả `/api/v1/auth/*` và `/api/auth/*`. `register` → 201, `login`/`refresh`/`logout` → 200. `user.id` luôn là **chuỗi**.
+- **Đường dẫn**: mọi endpoint ở cả `/api/v1/auth/*` và `/api/v1/auth/*`. `register` → 201, `login`/`refresh`/`logout` → 200. `user.id` luôn là **chuỗi**.
 - **Body lỗi** (chung toàn hệ thống): `{ "timestamp", "status", "error": "<MÃ>", "message", "path" }`. FE xử lý theo trường `error`.
 
 | Mã `error` | HTTP | Khi nào |
@@ -284,7 +284,7 @@ Toàn bộ hệ thống lập tức chuyển sang vận hành trên dữ liệu 
 - **Secret**: `jwt.secret` đọc biến môi trường `JWT_SECRET` (>= 32 byte); giá trị mặc định trong `application.yml` chỉ cho máy dev.
 
 ### 1.5 Quên mật khẩu qua email (TASK_60)
-Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/auth/*` và `/api/auth/*`. Body lỗi theo khuôn chung `{ timestamp, status, error, message, path }`.
+Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/auth/*` và `/api/v1/auth/*`. Body lỗi theo khuôn chung `{ timestamp, status, error, message, path }`.
 
 | Endpoint | Request | Response |
 | :--- | :--- | :--- |
@@ -310,12 +310,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 2: Hồ Sơ & Bảo Mật Cá Nhân (User Profile)
 
-### 2.1 Lấy & Cập nhật Profile (`GET/PUT /api/users/me/profile`)
+### 2.1 Lấy & Cập nhật Profile (`GET/PUT /api/v1/users/me/profile`)
 1. **Mục tiêu Nghiệp vụ**: Truy vấn và cập nhật hồ sơ cá nhân: Họ tên, Chức danh, Tiểu sử, Danh sách Kỹ năng và Liên kết ngoài.
 2. **Luồng Mã Nguồn**:
    - `src/views/ProfileView.tsx` -> `useProfileStore` (`loadProfile`, `updateProfileData`) -> `container.profileService.getMyProfile()`, `updateProfile(cmd)` -> `IProfileService.getMyProfile()`, `updateProfile()`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/users/me/profile`, `PUT /api/users/me/profile`
+   - **Method & URL**: `GET /api/v1/users/me/profile`, `PUT /api/v1/users/me/profile`
    - **Xem hồ sơ người khác (TASK_56)**: `GET /api/v1/users/{id}/profile` (cần đăng nhập) -> `PublicProfileDto` (`email`/`stats` có thể `null`, `isSelf`); không được xem (không tồn tại, đã xóa/vô hiệu hóa, `private`, `members` mà không chung dự án) -> `404`. Route FE: `/people/:id`.
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON (PUT)**:
@@ -343,12 +343,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 2.2 Đổi mật khẩu & Tăng `token_version` (`POST /api/users/me/password`)
+### 2.2 Đổi mật khẩu & Tăng `token_version` (`POST /api/v1/users/me/password`)
 1. **Mục tiêu Nghiệp vụ**: Thay đổi mật khẩu tài khoản và vô hiệu hóa tức thì toàn bộ phiên đăng nhập trên các thiết bị khác bằng cách tăng `token_version`.
 2. **Luồng Mã Nguồn**:
    - `src/views/ProfileView.tsx` -> `useProfileStore.changePassword` -> `container.profileService.changePassword(cmd)` -> `IProfileService.changePassword(cmd: ChangePasswordCommand): Promise<void>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/users/me/password`
+   - **Method & URL**: `POST /api/v1/users/me/password`
    - **Headers**: `Authorization: Bearer <jwt>`
    - **Body JSON**:
      ```json
@@ -369,12 +369,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 2.3 Tải lên ảnh đại diện Multipart (`POST /api/users/me/avatar`)
+### 2.3 Tải lên ảnh đại diện Multipart (`POST /api/v1/users/me/avatar`)
 1. **Mục tiêu Nghiệp vụ**: Tải lên ảnh đại diện cá nhân định dạng PNG/JPG/WebP dung lượng tối đa 2MB.
 2. **Luồng Mã Nguồn**:
    - `src/views/ProfileView.tsx` -> `useProfileStore.uploadAvatar` -> `container.profileService.uploadAvatar(file)` -> `IProfileService.uploadAvatar(file: File): Promise<ProfileDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/users/me/avatar`
+   - **Method & URL**: `POST /api/v1/users/me/avatar`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: multipart/form-data`
    - **Form Data**: `file: [binary payload]` (max 2MB, MIME: image/png, image/jpeg, image/webp).
 4. **Xử lý Backend & Bảng CSDL Tác động**:
@@ -389,12 +389,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 3: Quản Trị Không Gian Làm Việc (Project Workspace)
 
-### 3.1 Danh sách Workspace của tôi (`GET /api/projects`)
+### 3.1 Danh sách Workspace của tôi (`GET /api/v1/projects`)
 1. **Mục tiêu Nghiệp vụ**: Lấy danh sách toàn bộ các dự án người dùng sở hữu hoặc tham gia, tính toán số liệu thống kê (`activeNodes`, `tasksDone`, `tasksTotal`).
 2. **Luồng Mã Nguồn**:
    - `src/components/workspace/WorkspaceView.tsx` -> `useWorkflowStore.workspace.loadProjects` (`src/store/slices/workspaceSlice.ts`) -> `container.workflowService.getProjectsList()` -> `IWorkflowService.getProjectsList(): Promise<readonly ProjectSummaryDto[]>`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects`
+   - **Method & URL**: `GET /api/v1/projects`
    - **Query Params**: `tab=all|mine|shared|archived`, `sort=ts|done|nodes`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
@@ -423,12 +423,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 3.2 Khởi tạo dự án mới (Blank hoặc Clone từ Template) (`POST /api/projects`)
+### 3.2 Khởi tạo dự án mới (Blank hoặc Clone từ Template) (`POST /api/v1/projects`)
 1. **Mục tiêu Nghiệp vụ**: Tạo dự án mới rỗng hoặc sao chép sâu (Deep Clone) toàn bộ Phases, Nodes, Dependencies từ mẫu chuẩn (`PIPELINE_TEMPLATE`).
 2. **Luồng Mã Nguồn**:
    - `src/components/workspace/CreatePipelineModal.tsx` -> `useWorkflowStore.workspace.createProject` -> `container.workflowService.createProject(cmd)` -> `IWorkflowService.createProject(cmd: CreateProjectCommand): Promise<ProjectSummaryDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/projects`
+   - **Method & URL**: `POST /api/v1/projects`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -531,7 +531,7 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 2. **Luồng Mã Nguồn**:
    - `src/components/settings/GeneralSettingsSection.tsx` -> `useWorkflowStore.settings.updateGeneralSettings` -> `container.workflowService.updateProjectSettings(projectId, cmd)` -> `IWorkflowService.updateProjectSettings(projectId: string, cmd: UpdateProjectCommand): Promise<ProjectSettingsDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `PUT /api/v1/projects/{id}` (hoặc `PUT /api/projects/{id}`)
+   - **Method & URL**: `PUT /api/v1/projects/{id}` (hoặc `PUT /api/v1/projects/{id}`)
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -553,12 +553,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 4: Đồ Thị Quy Trình & Thiết Kế DAG Canvas (Dual-View Workflow)
 
-### 4.1 Lấy cấu trúc Macro Phases & Nodes của dự án (`GET /api/projects/{id}/graph`)
+### 4.1 Lấy cấu trúc Macro Phases & Nodes của dự án (`GET /api/v1/projects/{id}/graph`)
 1. **Mục tiêu Nghiệp vụ**: Lấy toàn bộ cấu trúc đồ thị 2 tầng: Tầng Macro (`WORK_PHASE` và các cạnh phụ thuộc giữa các Phase) và Tầng Micro (`NODE` thuộc từng Phase kèm cạnh `NODE_DEPENDENCY`).
 2. **Luồng Mã Nguồn**:
    - `src/components/workflow/MacroWorkflow.tsx` -> `useWorkflowStore.loadPhases` -> `container.workflowService.getMacroPhases()`, `getPhaseEdges()`, `getPhaseGraph(phaseId)` -> `IWorkflowService`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects/{id}/graph`
+   - **Method & URL**: `GET /api/v1/projects/{id}/graph`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động (chỉ đọc): `PROJECT`, `WORK_PHASE`, `NODE`, `NODE_DEPENDENCY`, `PHASE_DEPENDENCY`.
@@ -593,18 +593,18 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 4.2 Thêm/Sửa/Xóa Phase, Nối/Gỡ cạnh Phase & Lưu vị trí trên canvas (`POST/PUT/DELETE /api/projects/{id}/phases`, `POST /api/projects/{id}/phases/connect`, `POST /api/projects/{id}/phases/disconnect`)
+### 4.2 Thêm/Sửa/Xóa Phase, Nối/Gỡ cạnh Phase & Lưu vị trí trên canvas (`POST/PUT/DELETE /api/v1/projects/{id}/phases`, `POST /api/v1/projects/{id}/phases/connect`, `POST /api/v1/projects/{id}/phases/disconnect`)
 1. **Mục tiêu Nghiệp vụ**: Tạo mới giai đoạn (Macro Phase), cập nhật tên, màu sắc, thứ tự `order_index`, vị trí thẻ trên canvas (`uiMetadata`), xóa Phase, nối hoặc gỡ quan hệ phụ thuộc giữa 2 Phase.
 2. **Luồng Mã Nguồn**:
    - `src/components/workflow/CreatePhaseModal.tsx` / `MacroWorkflow.tsx` -> `useWorkflowStore` (`createPhase`, `spawnChildPhase`, `deletePhase`, `connectPhases`, `updatePhasePosition`) -> `container.workflowService`.
    - Backend: `WorkflowGraphController` -> `WorkflowGraphService` (`createPhase`, `updatePhase`, `deletePhase`, `connectPhases`, `disconnectPhases`).
    - **Chưa nối**: `HttpWorkflowService` chưa cài `updatePhasePosition` và đang tự tính `x` theo `orderIndex`. Backend đã lưu và trả `uiMetadata`; frontend cần gọi `PUT` kèm `uiMetadata` và đọc lại trường này thì vị trí mới giữ được sau F5.
 3. **Request DTO**:
-   - **POST**: `/api/projects/{id}/phases`, Body: `{ "name": "CORE ENGINE", "sub": "State Machine", "accent": "blue", "parentPhaseId": 1, "orderIndex": 1, "uiMetadata": { "x": 280, "y": 140, "w": 250, "h": 220 } }`. Chỉ `name` bắt buộc.
-   - **PUT**: `/api/projects/{id}/phases/{phaseId}`, Body cùng dạng với POST. `name` bắt buộc; trường nào không gửi thì giữ giá trị cũ (không gửi `uiMetadata` thì vị trí không đổi). Gửi `parentPhaseId` là **thêm** một Phase cha, không ghi đè cha cũ.
-   - **DELETE**: `/api/projects/{id}/phases/{phaseId}`.
-   - **POST connect**: `/api/projects/{id}/phases/connect?sourcePhaseId={cha}&targetPhaseId={con}` (tham số trên URL, không có body).
-   - **POST disconnect**: `/api/projects/{id}/phases/disconnect?sourcePhaseId={cha}&targetPhaseId={con}`.
+   - **POST**: `/api/v1/projects/{id}/phases`, Body: `{ "name": "CORE ENGINE", "sub": "State Machine", "accent": "blue", "parentPhaseId": 1, "orderIndex": 1, "uiMetadata": { "x": 280, "y": 140, "w": 250, "h": 220 } }`. Chỉ `name` bắt buộc.
+   - **PUT**: `/api/v1/projects/{id}/phases/{phaseId}`, Body cùng dạng với POST. `name` bắt buộc; trường nào không gửi thì giữ giá trị cũ (không gửi `uiMetadata` thì vị trí không đổi). Gửi `parentPhaseId` là **thêm** một Phase cha, không ghi đè cha cũ.
+   - **DELETE**: `/api/v1/projects/{id}/phases/{phaseId}`.
+   - **POST connect**: `/api/v1/projects/{id}/phases/connect?sourcePhaseId={cha}&targetPhaseId={con}` (tham số trên URL, không có body).
+   - **POST disconnect**: `/api/v1/projects/{id}/phases/disconnect?sourcePhaseId={cha}&targetPhaseId={con}`.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `WORK_PHASE`, `PHASE_DEPENDENCY`, `NODE`.
    - Quyền: chỉ owner của dự án. Dự án `ARCHIVED` là chỉ đọc: cả 5 thao tác ghi trả `409 PROJECT_ARCHIVED`.
@@ -619,13 +619,13 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 4.3 Thêm/Sửa/Xóa Node & Nối/Gỡ cạnh `NODE_DEPENDENCY` (`POST /api/projects/{id}/nodes`, `PUT/DELETE /api/nodes/{id}`, `POST/DELETE /api/projects/{id}/dependencies`)
+### 4.3 Thêm/Sửa/Xóa Node & Nối/Gỡ cạnh `NODE_DEPENDENCY` (`POST /api/v1/projects/{id}/nodes`, `PUT/DELETE /api/v1/nodes/{id}`, `POST/DELETE /api/v1/projects/{id}/dependencies`)
 1. **Mục tiêu Nghiệp vụ**: Khởi tạo nút công việc (`NODE`) mới, thiết lập mã Code, chính sách hội tụ (`join_policy`: `ALL_COMPLETED` hoặc `ANY_COMPLETED`), sửa hoặc xóa node, nối và gỡ mũi tên phụ thuộc.
 2. **Luồng Mã Nguồn**:
    - `src/components/mindmap/AddNodeToolbar.tsx` -> `useWorkflowStore.updateTree` -> `container.workflowService`.
    - Backend: `WorkflowGraphController` -> `WorkflowGraphService` (`createNode`, `updateNode`, `deleteNode`, `createDependency`, `deleteDependency`).
 3. **Request DTO**:
-   - Tạo Node: `POST /api/projects/{id}/nodes`, Body:
+   - Tạo Node: `POST /api/v1/projects/{id}/nodes`, Body:
      ```json
      {
        "phaseId": "p2",
@@ -636,10 +636,10 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
        "dueDate": "2026-10-25T17:00:00Z"
      }
      ```
-   - Sửa Node: `PUT /api/nodes/{id}`, Body: `{ "title": "OAuth2 Integration", "description": "...", "phaseId": 2, "joinPolicy": "ANY_COMPLETED", "assignedUserId": 3, "dueDate": "2026-10-25T17:00:00Z", "estimatedHours": 8, "version": 0 }`. `title` và `version` bắt buộc; trường khác không gửi thì giữ nguyên. Không có `status`: trạng thái chỉ đổi qua State Machine (Cụm 5).
-   - Xóa Node: `DELETE /api/nodes/{id}`.
-   - Nối cạnh: `POST /api/projects/{id}/dependencies`, Body: `{ "parentNodeId": 1, "childNodeId": 3 }`.
-   - Gỡ cạnh: `DELETE /api/projects/{id}/dependencies?parentNodeId={cha}&childNodeId={con}`.
+   - Sửa Node: `PUT /api/v1/nodes/{id}`, Body: `{ "title": "OAuth2 Integration", "description": "...", "phaseId": 2, "joinPolicy": "ANY_COMPLETED", "assignedUserId": 3, "dueDate": "2026-10-25T17:00:00Z", "estimatedHours": 8, "version": 0 }`. `title` và `version` bắt buộc; trường khác không gửi thì giữ nguyên. Không có `status`: trạng thái chỉ đổi qua State Machine (Cụm 5).
+   - Xóa Node: `DELETE /api/v1/nodes/{id}`.
+   - Nối cạnh: `POST /api/v1/projects/{id}/dependencies`, Body: `{ "parentNodeId": 1, "childNodeId": 3 }`.
+   - Gỡ cạnh: `DELETE /api/v1/projects/{id}/dependencies?parentNodeId={cha}&childNodeId={con}`.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `NODE`, `NODE_DEPENDENCY`.
    - Quyền: mọi thao tác ghi chỉ dành cho **owner** của dự án (UC10). Thành viên và Viewer chỉ đọc được đồ thị. Dự án `ARCHIVED` trả `409 PROJECT_ARCHIVED`.
@@ -658,12 +658,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 4.4 Lưu tọa độ vẽ Canvas vào JSONB `NODE.ui_metadata` (`PATCH /api/nodes/{id}/metadata`)
+### 4.4 Lưu tọa độ vẽ Canvas vào JSONB `NODE.ui_metadata` (`PATCH /api/v1/nodes/{id}/metadata`)
 1. **Mục tiêu Nghiệp vụ**: Lưu vị trí tọa độ trực quan (`x, y, w, h, color`) của Node trên Canvas vào cột JSONB.
 2. **Luồng Mã Nguồn**:
    - `src/components/mindmap/MindmapTree.tsx` (drag end) -> `useWorkflowStore.updateTree` -> `container.workflowService`.
 3. **Request DTO**:
-   - **Method & URL**: `PATCH /api/nodes/{id}/metadata`
+   - **Method & URL**: `PATCH /api/v1/nodes/{id}/metadata`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -676,7 +676,7 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
        }
      }
      ```
-   - Tọa độ nằm trong khóa `metadata` (bắt buộc). URL `PATCH /api/projects/{projectId}/nodes/{id}/metadata` cũng được chấp nhận.
+   - Tọa độ nằm trong khóa `metadata` (bắt buộc). URL `PATCH /api/v1/projects/{projectId}/nodes/{id}/metadata` cũng được chấp nhận.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `NODE`.
    - Quyền: chỉ owner của dự án. Dự án `ARCHIVED` trả `409 PROJECT_ARCHIVED`.
@@ -687,12 +687,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 4.5 Kích hoạt dự án từ DRAFT sang ACTIVE (Chạy thuật toán Kahn chặn chu trình) (`POST /api/projects/{id}/publish`)
+### 4.5 Kích hoạt dự án từ DRAFT sang ACTIVE (Chạy thuật toán Kahn chặn chu trình) (`POST /api/v1/projects/{id}/publish`)
 1. **Mục tiêu Nghiệp vụ**: Xuất bản quy trình từ bản thảo sang vận hành chính thức. Backend bắt buộc chạy Thuật toán Kahn (Topological Sorting) để phát hiện chu trình lặp (Cycle Detection). Nếu phát hiện vòng lặp kín, chặn đứng việc xuất bản và trả về danh sách các Node vi phạm.
 2. **Luồng Mã Nguồn**:
    - `src/components/settings/GeneralSettingsSection.tsx` -> `useWorkflowStore.settings.publishPipeline` -> `container.workflowService.publishPipeline(projectId)` -> `IWorkflowService.publishPipeline(projectId: string): Promise<PublishPipelineResult>`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/projects/{id}/publish`
+   - **Method & URL**: `POST /api/v1/projects/{id}/publish`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `PROJECT`, `NODE`, `NODE_DEPENDENCY`.
@@ -742,12 +742,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 5: Thực Thi Công Việc Cá Nhân (My Tasks Kanban & FSM State Transition)
 
-### 5.1 Lấy danh sách My Tasks cá nhân hóa theo `assigned_user_id` (`GET /api/projects/{id}/my-tasks`)
+### 5.1 Lấy danh sách My Tasks cá nhân hóa theo `assigned_user_id` (`GET /api/v1/projects/{id}/my-tasks`)
 1. **Mục tiêu Nghiệp vụ**: Hiển thị bảng Kanban cá nhân hóa với 4 cột (`TODO`, `IN_PROGRESS`, `REVIEW`, `DONE`) cho người dùng hiện tại theo mô hình Direct Push (`assignedUserId === currentUserId`). Tuyệt đối loại bỏ các task `LOCKED`.
 2. **Luồng Mã Nguồn**:
    - `src/components/kanban/PhaseKanbanBoard.tsx` / `usePhaseKanban.ts` -> `container.workflowService.getMyTasks(projectId, userId)` -> `IWorkflowService.getMyTasks`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects/{id}/my-tasks?userId={userId}`
+   - **Method & URL**: `GET /api/v1/projects/{id}/my-tasks?userId={userId}`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `NODE`.
@@ -758,14 +758,14 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-> **Trạng thái dự án (19/11/2026):** Collaborator gọi `PATCH /api/nodes/{taskId}/status` hoặc `POST /api/nodes/{taskId}/submit` khi dự án không `ACTIVE` (tức là `DRAFT`) -> **409 `PROJECT_NOT_ACTIVE`**. Owner và Manager không bị chặn. Từ 21/11/2026 (G34) dự án chỉ còn `DRAFT`, `ACTIVE`, `ARCHIVED`; bỏ `PAUSED` và `COMPLETED` nên không còn tạm dừng, hoàn thành hay mở lại dự án. Nút đổi trạng thái dự án nằm ở màn Workflow (`ProjectStatusControl`).
+> **Trạng thái dự án (19/11/2026):** Collaborator gọi `PATCH /api/v1/nodes/{taskId}/status` hoặc `POST /api/v1/nodes/{taskId}/submit` khi dự án không `ACTIVE` (tức là `DRAFT`) -> **409 `PROJECT_NOT_ACTIVE`**. Owner và Manager không bị chặn. Từ 21/11/2026 (G34) dự án chỉ còn `DRAFT`, `ACTIVE`, `ARCHIVED`; bỏ `PAUSED` và `COMPLETED` nên không còn tạm dừng, hoàn thành hay mở lại dự án. Nút đổi trạng thái dự án nằm ở màn Workflow (`ProjectStatusControl`).
 
 ### 5.2 Bắt đầu task (`TODO` -> `IN_PROGRESS`) & Hủy làm (`IN_PROGRESS` -> `TODO`)
 1. **Mục tiêu Nghiệp vụ**: Người thực hiện bấm bắt đầu làm task hoặc hủy nhận làm task đưa về trạng thái chờ.
 2. **Luồng Mã Nguồn**:
    - `src/components/kanban/TaskCard.tsx` -> `usePhaseKanban.moveTask` / `kanbanSlice.moveTask` -> đánh giá qua `evaluateTransition` -> `container.workflowService.updateTaskStatus(taskId, newStatus)`.
 3. **Request DTO**:
-   - **Method & URL**: `PATCH /api/nodes/{taskId}/status`
+   - **Method & URL**: `PATCH /api/v1/nodes/{taskId}/status`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -789,7 +789,7 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 2. **Luồng Mã Nguồn**:
    - `src/components/kanban/SubmitArtifactModal.tsx` -> `usePhaseKanban.submitTaskArtifact` / `kanbanSlice.submitTaskArtifact` -> `container.workflowService.submitTaskArtifact(dto)` -> `IWorkflowService.submitTaskArtifact`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/nodes/{taskId}/submit`
+   - **Method & URL**: `POST /api/v1/nodes/{taskId}/submit`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -823,7 +823,7 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 2. **Luồng Mã Nguồn**:
    - `src/components/kanban/TaskDetailModal.tsx` -> `usePhaseKanban.moveTask(taskId, 'DONE')` -> `container.workflowService.updateTaskStatus(taskId, 'DONE')`.
 3. **Request DTO**:
-   - **Method & URL**: `PATCH /api/nodes/{taskId}/status`
+   - **Method & URL**: `PATCH /api/v1/nodes/{taskId}/status`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -849,7 +849,7 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 2. **Luồng Mã Nguồn**:
    - `src/components/kanban/TaskDetailModal.tsx` -> `usePhaseKanban.moveTask(taskId, 'IN_PROGRESS', rejectReason)` -> `container.workflowService.updateTaskStatus(taskId, 'IN_PROGRESS', rejectReason)`.
 3. **Request DTO**:
-   - **Method & URL**: `PATCH /api/nodes/{taskId}/status`
+   - **Method & URL**: `PATCH /api/v1/nodes/{taskId}/status`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -871,12 +871,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 5.5b Mở lại task đã Done (S04): `GET /api/nodes/{taskId}/reopen-impact`, `POST /api/nodes/{taskId}/reopen`
+### 5.5b Mở lại task đã Done (S04): `GET /api/v1/nodes/{taskId}/reopen-impact`, `POST /api/v1/nodes/{taskId}/reopen`
 1. **Mục tiêu Nghiệp vụ**: Task đã duyệt `DONE` mà phát hiện làm sai thì Owner hoặc Manager mở lại: `DONE` -> `IN_PROGRESS`, giữ nguyên người phụ trách, bắt buộc nhập lý do.
 2. **Luồng Mã Nguồn**: `TaskDetailModal` (nút **Reopen task**, chỉ Owner/Manager, task `DONE`) -> `ReopenTaskModal` (gọi `getReopenImpact`, bắt buộc lý do) -> `usePhaseKanban.reopenTask` / `kanbanSlice.reopenTask` -> `workflowService.reopenTask`.
 3. **Request**:
-   - `GET /api/nodes/{taskId}/reopen-impact` (Owner/Manager; 401, 403 `ACCESS_DENIED`). Response: `{ "taskCode": "WPE-004", "children": [ { "id": "12", "code": "WPE-007", "title": "...", "status": "TODO", "willRelock": true } ] }`. `children` là các task con trực tiếp; `willRelock = true` khi con đang `TODO`, chưa được mở khóa sớm (`force_unlocked_at` null) và sau khi cha không còn `DONE` thì điều kiện hội tụ không còn thỏa.
-   - `POST /api/nodes/{taskId}/reopen`, Body `{ "reason": "...", "version": 7 }`. Lỗi: 403 `ACCESS_DENIED` (không phải Owner/Manager), 409 `PROJECT_ARCHIVED`, 409 `TASK_NOT_DONE`, 400 (`reason` rỗng), 409 `OPTIMISTIC_LOCK_CONFLICT` (sai version).
+   - `GET /api/v1/nodes/{taskId}/reopen-impact` (Owner/Manager; 401, 403 `ACCESS_DENIED`). Response: `{ "taskCode": "WPE-004", "children": [ { "id": "12", "code": "WPE-007", "title": "...", "status": "TODO", "willRelock": true } ] }`. `children` là các task con trực tiếp; `willRelock = true` khi con đang `TODO`, chưa được mở khóa sớm (`force_unlocked_at` null) và sau khi cha không còn `DONE` thì điều kiện hội tụ không còn thỏa.
+   - `POST /api/v1/nodes/{taskId}/reopen`, Body `{ "reason": "...", "version": 7 }`. Lỗi: 403 `ACCESS_DENIED` (không phải Owner/Manager), 409 `PROJECT_ARCHIVED`, 409 `TASK_NOT_DONE`, 400 (`reason` rỗng), 409 `OPTIMISTIC_LOCK_CONFLICT` (sai version).
 4. **Xử lý Backend**: bảng `NODE`, `NOTIFICATION` (migration V22 thêm `node.reopened_at`).
    - Task: `status = IN_PROGRESS`, `completed_at = NULL`, `reopened_at = now`, `reject_reason = reason`.
    - Task con `TODO` có `willRelock` quay về `LOCKED`; con `ANY_COMPLETED` còn cha khác `DONE` thì giữ; con mở khóa sớm thì giữ; con đã `IN_PROGRESS`/`REVIEW`/`DONE` giữ nguyên (chỉ cảnh báo trên giao diện, không chặn).
@@ -965,12 +965,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 6: Kho Tài Nguyên & Minh Chứng Dự Án (Artifacts Hub)
 
-### 6.1 Lấy danh sách link kho chung & link theo task (`GET /api/projects/{id}/artifacts`)
+### 6.1 Lấy danh sách link kho chung & link theo task (`GET /api/v1/projects/{id}/artifacts`)
 1. **Mục tiêu Nghiệp vụ**: Liệt kê toàn bộ liên kết tài nguyên ngoài (Figma, GitHub PR, Swagger, Docs) của dự án hoặc theo từng task. Tuyệt đối không lưu file vật lý trên server.
 2. **Luồng Mã Nguồn**:
    - `src/components/settings/ProjectResourcesSection.tsx` -> `useWorkflowStore.settings.load` -> `container.workflowService.getProjectSettings(projectId)`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects/{id}/artifacts`
+   - **Method & URL**: `GET /api/v1/projects/{id}/artifacts`
    - **Query Params**: `nodeId={optional}`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
@@ -982,12 +982,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 6.2 Thêm mới link tài nguyên ngoài độc lập (`POST /api/projects/{id}/artifacts`)
+### 6.2 Thêm mới link tài nguyên ngoài độc lập (`POST /api/v1/projects/{id}/artifacts`)
 1. **Mục tiêu Nghiệp vụ**: Thêm liên kết tài nguyên ngoài cấp dự án độc lập với việc nộp task.
 2. **Luồng Mã Nguồn**:
    - `src/components/settings/ProjectResourcesSection.tsx` -> Modal Thêm liên kết -> API tạo Artifact.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/projects/{id}/artifacts`
+   - **Method & URL**: `POST /api/v1/projects/{id}/artifacts`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON**:
      ```json
@@ -1007,12 +1007,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 6.6 Sửa tên và link tài nguyên (`PUT /api/projects/{id}/artifacts/{artifactId}`)
+### 6.6 Sửa tên và link tài nguyên (`PUT /api/v1/projects/{id}/artifacts/{artifactId}`)
 1. **Mục tiêu Nghiệp vụ**: Đổi tên hoặc link của artifact đã thêm (gõ sai link, đổi tên cho rõ).
 2. **Luồng Mã Nguồn**:
    - `src/components/workspace/WorkflowArtifactsDrawer.tsx` (nút bút chì, sửa tại chỗ) -> `artifactsSlice.updateArtifact` -> `container.workflowService.updateArtifact(projectId, artifactId, { name, url })`.
 3. **Request DTO**:
-   - **Method & URL**: `PUT /api/projects/{id}/artifacts/{artifactId}`
+   - **Method & URL**: `PUT /api/v1/projects/{id}/artifacts/{artifactId}`
    - **Headers**: `Authorization: Bearer <jwt>`, `Content-Type: application/json`
    - **Body JSON** (`UpdateArtifactRequest`, cùng luật kiểm tra với 6.2: tên bắt buộc tối đa 200 ký tự, link http/https có host tối đa 500 ký tự):
      ```json
@@ -1031,14 +1031,14 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 7: Cổng Chia Sẻ Công Khai Cho Khách & Giáo Viên (Guest Share Gateway)
 
-### 7.1 Sinh & Thu hồi Token chia sẻ 64 ký tự (`POST/DELETE /api/projects/{id}/guest-token`)
+### 7.1 Sinh & Thu hồi Token chia sẻ 64 ký tự (`POST/DELETE /api/v1/projects/{id}/guest-token`)
 1. **Mục tiêu Nghiệp vụ**: Chủ dự án sinh chuỗi token ngẫu nhiên bảo mật 64 ký tự cho khách ngoài xem tiến độ (Read-only); hoặc thu hồi liên kết khi cần đóng quyền truy cập.
 2. **Luồng Mã Nguồn**:
    - `src/components/overview/OverviewHeader.tsx` -> `useWorkflowStore.overview` (`generateGuest`, `revokeGuest`) -> `container.workflowService` (`generateGuestToken`, `toggleGuestAccess`).
 3. **Request DTO**:
-   - Sinh token: `POST /api/projects/{id}/guest-token`, Body: `{ "expiryDays": 30 }`.
-   - Thu hồi: `DELETE /api/projects/{id}/guest-token`.
-   - Đọc trạng thái (chỉ OWNER): `GET /api/projects/{id}/guest-token`.
+   - Sinh token: `POST /api/v1/projects/{id}/guest-token`, Body: `{ "expiryDays": 30 }`.
+   - Thu hồi: `DELETE /api/v1/projects/{id}/guest-token`.
+   - Đọc trạng thái (chỉ OWNER): `GET /api/v1/projects/{id}/guest-token`.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `GUEST_LINK`.
    - Kiểm tra caller là `OWNER`.
@@ -1051,12 +1051,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 7.2 Khách truy cập Read-only qua link Token (`GET /api/guest/{token}/overview`)
+### 7.2 Khách truy cập Read-only qua link Token (`GET /api/v1/guest/{token}/overview`)
 1. **Mục tiêu Nghiệp vụ**: Giáo viên hoặc khách ngoài truy cập trực tiếp qua Token để xem tiến độ, số liệu KPI và báo cáo AI mà không cần đăng nhập.
 2. **Luồng Mã Nguồn**:
    - `src/views/GuestView.tsx` -> `container.guestService.getOverview(token)` -> `IGuestService.getOverview(token: string): Promise<GuestOverviewDto>`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/guest/{token}/overview`
+   - **Method & URL**: `GET /api/v1/guest/{token}/overview`
    - Không yêu cầu Header Authorization.
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `GUEST_LINK`, `PROJECT`, `NODE`, `ARTIFACTS`.
@@ -1077,12 +1077,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 8: Luồng Tiếp Thu Ý Kiến 1 Chiều (Feedback Queue)
 
-### 8.1 Khách gửi nhận xét 1 chiều vào task/project (`POST /api/guest/{token}/feedback`)
+### 8.1 Khách gửi nhận xét 1 chiều vào task/project (`POST /api/v1/guest/{token}/feedback`)
 1. **Mục tiêu Nghiệp vụ**: Khách/Giáo viên để lại nhận xét đóng góp vào dự án hoặc vào một task cụ thể. **Quy tắc tiếp thu 1 chiều**: Nhóm thực thi chỉ ghi nhận và giải quyết, tuyệt đối không có cơ chế tranh luận ngược lại.
 2. **Luồng Mã Nguồn**:
    - `src/views/GuestView.tsx` -> `container.guestService.submitFeedback(token, cmd)` -> `IGuestService.submitFeedback`.
 3. **Request DTO**:
-   - **Method & URL**: `POST /api/guest/{token}/feedback`
+   - **Method & URL**: `POST /api/v1/guest/{token}/feedback`
    - **Body JSON**:
      ```json
      {
@@ -1103,12 +1103,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 8.2 Nhóm xem danh sách feedback trên Overview (`GET /api/projects/{id}/feedbacks`)
+### 8.2 Nhóm xem danh sách feedback trên Overview (`GET /api/v1/projects/{id}/feedbacks`)
 1. **Mục tiêu Nghiệp vụ**: Hiển thị danh sách các góp ý từ Giáo viên/Khách ngoài trên thẻ Feedback Queue của màn hình Tổng quan.
 2. **Luồng Mã Nguồn**:
    - `src/components/overview/FeedbackQueueCard.tsx` -> `useWorkflowStore.overview.load(projectId)` -> `container.workflowService.getOverviewData(projectId)`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects/{id}/feedbacks`
+   - **Method & URL**: `GET /api/v1/projects/{id}/feedbacks`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `PROJECT_FEEDBACK`.
@@ -1119,12 +1119,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ---
 
-### 8.3 Nhóm đánh dấu giải quyết `OPEN` -> `RESOLVED` (tuyệt đối không trả lời lời lại) (`PATCH /api/projects/{id}/feedbacks/{id}/resolve`)
+### 8.3 Nhóm đánh dấu giải quyết `OPEN` -> `RESOLVED` (tuyệt đối không trả lời lời lại) (`PATCH /api/v1/projects/{id}/feedbacks/{id}/resolve`)
 1. **Mục tiêu Nghiệp vụ**: Thành viên dự án tiếp thu ý kiến, hoàn thiện công việc và bấm "Đánh dấu Đã xử lý" để đóng góp ý. Không có ô nhập tin nhắn phản hồi lại.
 2. **Luồng Mã Nguồn**:
    - `src/components/overview/FeedbackQueueCard.tsx` -> `useWorkflowStore.overview.resolveFeedback(feedbackId)` -> `container.workflowService.resolveFeedback(projectId, feedbackId)`.
 3. **Request DTO**:
-   - **Method & URL**: `PATCH /api/projects/{id}/feedbacks/{feedbackId}/resolve`
+   - **Method & URL**: `PATCH /api/v1/projects/{id}/feedbacks/{feedbackId}/resolve`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `PROJECT_FEEDBACK`.
@@ -1137,12 +1137,12 @@ Cả 4 endpoint đều **không cần đăng nhập**, có ở cả `/api/v1/aut
 
 ## Cụm 9: Phân Hệ Chẩn Đoán AI Bấm Nút Chủ Động (On-Demand AI Diagnosis)
 
-### 9.1 Lấy bản ghi phân tích đã lưu từ JSONB `PROJECT.latest_ai_analysis` (`GET /api/projects/{id}/ai-analysis`)
+### 9.1 Lấy bản ghi phân tích đã lưu từ JSONB `PROJECT.latest_ai_analysis` (`GET /api/v1/projects/{id}/ai-analysis`)
 1. **Mục tiêu Nghiệp vụ**: Đọc dữ liệu phân tích AI đã được cache sẵn trong CSDL với độ trễ 1ms khi mở Overview. Tuyệt đối không gọi Gemini API khi tải trang (Page Load).
 2. **Luồng Mã Nguồn**:
    - `src/components/views/OverviewView.tsx` -> `useWorkflowStore.overview.load` -> `container.workflowService.getOverviewData(projectId)`.
 3. **Request DTO**:
-   - **Method & URL**: `GET /api/projects/{id}/ai-analysis`
+   - **Method & URL**: `GET /api/v1/projects/{id}/ai-analysis`
    - **Headers**: `Authorization: Bearer <jwt>`
 4. **Xử lý Backend & Bảng CSDL Tác động**:
    - Bảng tác động: `PROJECT`.
@@ -1536,7 +1536,7 @@ Toàn bộ các ngoại lệ tại Backend Spring Boot phải được xử lý 
   "status": 409,
   "error": "OPTIMISTIC_LOCK_CONFLICT",
   "message": "Dữ liệu tác vụ đã bị thay đổi bởi một thành viên khác. Vui lòng làm mới trang.",
-  "path": "/api/nodes/15/status",
+  "path": "/api/v1/nodes/15/status",
   "validationErrors": [
     {
       "field": "version",
@@ -1552,7 +1552,7 @@ Toàn bộ các ngoại lệ tại Backend Spring Boot phải được xử lý 
 | HTTP Status | Mã Lỗi (Error Code) | Nguyên Nhân Kỹ Thuật | Phản Hồi Trên Giao Diện Frontend |
 | :--- | :--- | :--- | :--- |
 | **`400 Bad Request`** | `VALIDATION_FAILED` | Dữ liệu đầu vào không hợp lệ (ví dụ: `reject_reason` để trống khi từ chối nghiệm thu, tên dự án trống). | Hiển thị thông báo lỗi dưới chân input hoặc Toast đỏ (`tone: 'rose'`). |
-| **`401 Unauthorized`** | `TOKEN_EXPIRED` / `BAD_CREDENTIALS` | JWT Access Token hết hạn, chữ ký không hợp lệ hoặc sai mật khẩu. | Kích hoạt tự động gọi `/api/auth/refresh`. Nếu thất bại, chuyển hướng về AuthModal/AuthView. |
+| **`401 Unauthorized`** | `TOKEN_EXPIRED` / `BAD_CREDENTIALS` | JWT Access Token hết hạn, chữ ký không hợp lệ hoặc sai mật khẩu. | Kích hoạt tự động gọi `/api/v1/auth/refresh`. Nếu thất bại, chuyển hướng về AuthModal/AuthView. |
 | **`403 Forbidden`** | `ACCESS_DENIED` / `REVOKED_GUEST` | Không đủ quyền RBAC (ví dụ: Collaborator cố tình duyệt task sang DONE), hoặc Guest Link đã bị thu hồi. | Hiển thị Toast cảnh báo: "Bạn không có quyền thực hiện hành động này." |
 | **`404 Not Found`** | `RESOURCE_NOT_FOUND` | Không tìm thấy Project, Node, Phase hoặc User với ID được yêu cầu. | Hiển thị Toast lỗi hoặc chuyển sang EmptyState placeholder. |
 | **`409 Conflict`** | `OPTIMISTIC_LOCK_CONFLICT` | Vi phạm khóa lạc quan JPA `@Version` trên entity `NODE` (2 người cùng thao tác trên 1 task). | Hiển thị Toast vàng/đỏ: "Xung đột dữ liệu: Tác vụ đã được cập nhật bởi thành viên khác. Đang tải lại...", tự động nạp lại dữ liệu task. |

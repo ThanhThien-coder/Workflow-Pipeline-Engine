@@ -341,7 +341,7 @@ DK --> TB
   - **Aggregation** (đầu thoi rỗng): quan hệ "có", phần tồn tại độc lập với toàn thể.
   - **Composition** (đầu thoi đặc): phần sống chết cùng toàn thể. Ví dụ: xóa Dự án thì Giai đoạn bị xóa theo (`ON DELETE CASCADE`).
   - **Generalization** (nét liền, tam giác rỗng): kế thừa lớp. Ví dụ `AccessDeniedException` → `ForbiddenException` → `RuntimeException`.
-  - **Realization** (nét đứt, tam giác rỗng): cài đặt interface. Ví dụ `AiServiceClientImpl` cài đặt `AiServiceClient`.
+  - **Realization** (nét đứt, tam giác rỗng): cài đặt interface. Ví dụ `MockAiServiceClient` cài đặt `AiServiceClient`.
   - **Dependency** (nét đứt, mũi tên hở): dùng tạm. Ví dụ controller dùng service.
   - **Lớp kết hợp** (association class): `ProjectMemberEntity` nối Người dùng với Dự án; `NodeDependencyEntity` nối Node với Node.
 
@@ -672,7 +672,7 @@ Các vị trí dưới đây đã được đối chiếu với code ngày 11/11
 | DTO | Các `record` trong `dto/`, ví dụ `KanbanTaskResponse` | Không đưa entity ra ngoài controller |
 | Mapper | `mapper/NodeMapper.java` (MapStruct `@Mapper`) | Chuyển entity sang DTO một chỗ |
 | Dependency Injection | Spring `@RequiredArgsConstructor` (inject qua constructor); FE `wpe-frontend/src/services/container.ts` | Lớp không tự `new` thứ nó phụ thuộc |
-| Strategy / plug-in | `AiServiceClient` (interface) + `AiServiceClientImpl`; FE `IWorkflowService` với bản Mock và bản Http | Đổi cách làm mà không sửa nơi gọi |
+| Strategy / plug-in | `AiServiceClient` (interface) + `MockAiServiceClient`; FE `IWorkflowService` với bản Mock và bản Http | Đổi cách làm mà không sửa nơi gọi |
 | Observer / Publish–Subscribe | `WorkflowEventPublisher` → RabbitMQ → `WorkflowEventConsumer`; `SseEmitterService` → `EventSource` trên trình duyệt | Bên phát không cần biết ai nghe |
 | Builder | `@Builder` (Lombok) trên các entity | Tạo đối tượng nhiều trường cho dễ đọc |
 | Singleton | Bean Spring mặc định là singleton | Mỗi service chỉ có 1 thể hiện |
