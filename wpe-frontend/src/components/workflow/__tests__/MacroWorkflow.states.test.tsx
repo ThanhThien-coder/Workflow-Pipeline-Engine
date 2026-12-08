@@ -26,7 +26,8 @@ describe('MacroWorkflow — trạng thái tải, Fit, nút Artifacts (TASK_72)',
   let load: Mock<(projectId?: string) => Promise<void>>
 
   beforeEach(() => {
-    fitSpy.mockClear()
+    // restoreAllMocks ở afterEach xóa luôn giá trị trả về, nên đặt lại ở mỗi test
+    fitSpy.mockClear().mockReturnValue(true)
     vi.spyOn(workflowService, 'getProjectArtifacts').mockResolvedValue([])
     // loadPhases giả: không đổi trạng thái, để test tự đặt graphStatus
     load = vi.fn<(projectId?: string) => Promise<void>>().mockResolvedValue(undefined)
